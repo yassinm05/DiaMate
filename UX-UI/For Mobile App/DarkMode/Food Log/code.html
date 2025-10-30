@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html class="light dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Diamate - Food Log</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#20C997",
+            "background-light": "#F8F9FA",
+            "background-dark": "#181a1b",
+            "card-light": "#FFFFFF",
+            "card-dark": "#242627",
+            "text-light": "#212529",
+            "text-dark": "#E8EAED",
+            "text-muted-light": "#6c757d",
+            "text-muted-dark": "#9aa0a6",
+            "border-light": "#DEE2E6",
+            "border-dark": "#3c4043",
+            "action-light": "#007BFF",
+            "action-dark": "#8AB4F8",
+            "warning": "#FFC107"
+          },
+          fontFamily: {
+            "display": ["Lexend", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.75rem",
+            "lg": "1rem",
+            "xl": "1.5rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-outlined.fill {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body {
+        min-height: 100dvh;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+<div class="relative mx-auto flex min-h-dvh w-full max-w-md flex-col overflow-x-hidden group/design-root">
+<header class="sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="flex items-center justify-between p-4 pb-2">
+<div class="flex h-12 w-12 shrink-0 items-center justify-start">
+<button class="flex items-center justify-center rounded-full p-2 hover:bg-black/5 dark:hover:bg-white/5">
+<span class="material-symbols-outlined text-text-light dark:text-text-dark">arrow_back</span>
+</button>
+</div>
+<h1 class="flex-1 text-center text-lg font-bold leading-tight tracking-[-0.015em] text-text-light dark:text-text-dark">Food Log</h1>
+<div class="flex w-12 items-center justify-end">
+<button class="flex items-center justify-center rounded-full p-2 hover:bg-black/5 dark:hover:bg-white/5">
+<span class="material-symbols-outlined text-text-light dark:text-text-dark">calendar_today</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex flex-1 flex-col gap-4 px-4 py-3 pb-24">
+<div class="flex h-12 flex-1 items-center justify-center rounded-xl bg-gray-200/50 dark:bg-card-dark p-1">
+<label class="flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-lg px-2 text-sm font-medium leading-normal text-text-muted-light transition-all duration-200 has-[:checked]:bg-card-light has-[:checked]:text-text-light has-[:checked]:shadow-sm dark:text-text-muted-dark dark:has-[:checked]:bg-background-dark dark:has-[:checked]:text-text-dark">
+<span class="truncate">Breakfast</span>
+<input checked="" class="invisible w-0" name="meal_type" type="radio" value="Breakfast"/>
+</label>
+<label class="flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-lg px-2 text-sm font-medium leading-normal text-text-muted-light transition-all duration-200 has-[:checked]:bg-card-light has-[:checked]:text-text-light has-[:checked]:shadow-sm dark:text-text-muted-dark dark:has-[:checked]:bg-background-dark dark:has-[:checked]:text-text-dark">
+<span class="truncate">Lunch</span>
+<input class="invisible w-0" name="meal_type" type="radio" value="Lunch"/>
+</label>
+<label class="flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-lg px-2 text-sm font-medium leading-normal text-text-muted-light transition-all duration-200 has-[:checked]:bg-card-light has-[:checked]:text-text-light has-[:checked]:shadow-sm dark:text-text-muted-dark dark:has-[:checked]:bg-background-dark dark:has-[:checked]:text-text-dark">
+<span class="truncate">Dinner</span>
+<input class="invisible w-0" name="meal_type" type="radio" value="Dinner"/>
+</label>
+<label class="flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-lg px-2 text-sm font-medium leading-normal text-text-muted-light transition-all duration-200 has-[:checked]:bg-card-light has-[:checked]:text-text-light has-[:checked]:shadow-sm dark:text-text-muted-dark dark:has-[:checked]:bg-background-dark dark:has-[:checked]:text-text-dark">
+<span class="truncate">Snack</span>
+<input class="invisible w-0" name="meal_type" type="radio" value="Snack"/>
+</label>
+</div>
+<div class="flex flex-col gap-3 rounded-xl border border-border-light bg-card-light p-4 shadow-sm dark:border-border-dark dark:bg-card-dark">
+<label class="flex h-12 w-full min-w-40 flex-col">
+<div class="flex h-full w-full flex-1 items-stretch rounded-lg">
+<div class="flex items-center justify-center rounded-l-lg border-r-0 border-none bg-background-light pl-4 text-text-muted-light dark:bg-background-dark dark:text-text-muted-dark">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input h-full w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg border-none bg-background-light px-4 pl-2 text-base font-normal leading-normal text-text-light placeholder:text-text-muted-light focus:outline-0 focus:ring-2 focus:ring-primary/50 dark:bg-background-dark dark:text-text-dark dark:placeholder:text-text-muted-dark" placeholder="Search for food..."/>
+</div>
+</label>
+<div class="@container">
+<div class="grid grid-cols-[repeat(auto-fit,minmax(80px,1fr))] gap-3 px-0">
+<div class="flex flex-col items-center gap-2 text-center">
+<button class="flex h-14 w-14 items-center justify-center rounded-full bg-background-light text-action-light transition-colors hover:bg-action-light/10 dark:bg-background-dark dark:text-action-dark dark:hover:bg-action-dark/10">
+<span class="material-symbols-outlined text-2xl">barcode_scanner</span>
+</button>
+<p class="text-sm font-medium leading-normal text-text-light dark:text-text-dark">Scan</p>
+</div>
+<div class="flex flex-col items-center gap-2 text-center">
+<button class="flex h-14 w-14 items-center justify-center rounded-full bg-background-light text-action-light transition-colors hover:bg-action-light/10 dark:bg-background-dark dark:text-action-dark dark:hover:bg-action-dark/10">
+<span class="material-symbols-outlined text-2xl">photo_camera</span>
+</button>
+<p class="text-sm font-medium leading-normal text-text-light dark:text-text-dark">Photo</p>
+</div>
+<div class="flex flex-col items-center gap-2 text-center">
+<button class="flex h-14 w-14 items-center justify-center rounded-full bg-background-light text-action-light transition-colors hover:bg-action-light/10 dark:bg-background-dark dark:text-action-dark dark:hover:bg-action-dark/10">
+<span class="material-symbols-outlined text-2xl">mic</span>
+</button>
+<p class="text-sm font-medium leading-normal text-text-light dark:text-text-dark">Voice</p>
+</div>
+</div>
+</div>
+</div>
+<div>
+<h2 class="pb-2 pt-2 text-xl font-bold leading-tight tracking-[-0.015em] text-text-light dark:text-text-dark">AI Suggestions for you</h2>
+<div class="-mx-4 flex w-full space-x-3 overflow-x-auto px-4 pb-2">
+<div class="flex w-40 flex-none flex-col items-start gap-2 rounded-xl border border-border-light bg-card-light p-3 shadow-sm dark:border-border-dark dark:bg-card-dark">
+<img class="aspect-video w-full rounded-lg object-cover" data-alt="A vibrant salad with mixed greens, tomatoes, and dressing" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSMZ2usjYMrlVmTDBLHqitBIgr3cADkKu8De0MrNmsYTLZjMEhOZCcHaRrtgdVU8ixyc1q5JBH-KELlT2WyG2s6O0Huj9ISLnjKoW63rv8FDDTgt2pE8V2pAMeikxNcSs5RmcGbIqyWh5ntDWPTV0w79Y4EVJUUrvzXNtxhO55zeSnrR6FLB1lXBkO0zQlPVZrbjWAxGbCMYxG-WklRSGPYGi_w-It-gx5qYJ0dGzvoGTu6rYz_6cRKNtDHOliSyWIlmAT62J9sDE"/>
+<h3 class="font-semibold text-text-light dark:text-text-dark">Garden Salad</h3>
+<div class="flex items-center gap-1.5 text-xs text-text-muted-light dark:text-text-muted-dark">
+<span class="material-symbols-outlined text-base text-primary">energy_savings_leaf</span>
+<span>Low GI</span>
+<span class="text-text-muted-light/50 dark:text-text-muted-dark/50">•</span>
+<span>15g Carbs</span>
+</div>
+<button class="mt-1 flex h-9 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg bg-primary/20 text-sm font-bold leading-normal tracking-wide text-primary transition-colors hover:bg-primary/30">Add</button>
+</div>
+<div class="flex w-40 flex-none flex-col items-start gap-2 rounded-xl border border-border-light bg-card-light p-3 shadow-sm dark:border-border-dark dark:bg-card-dark">
+<img class="aspect-video w-full rounded-lg object-cover" data-alt="A slice of pizza with melted cheese and pepperoni" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDF2XPpzHVQnZghzMELj-2XAKHIAcVtywfR8o2Pb2sKxrze6lAeQG_KbhvlDI22FMd1079XXZT9I-O0oToJfZ66uBwPHb8qL9PuQZHTa3cN6G1UCQsfUjoz-yGDY7mxmKIFePO8y6wuFgT_8AFN0AqGOqpPPhT6lMTguehz6gd7mEvpWZVSqsO5ITBv5Ndml5Opvf24yHHJwuGBGRTvULfEUFus4va75KVEG91z__wBmYvdDJ4LToueWE62Wvw7vTywxNPFtT81fhk"/>
+<h3 class="font-semibold text-text-light dark:text-text-dark">Oatmeal &amp; Berries</h3>
+<div class="flex items-center gap-1.5 text-xs text-text-muted-light dark:text-text-muted-dark">
+<span class="material-symbols-outlined text-base text-warning">warning</span>
+<span>Med GI</span>
+<span class="text-text-muted-light/50 dark:text-text-muted-dark/50">•</span>
+<span>45g Carbs</span>
+</div>
+<button class="mt-1 flex h-9 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg bg-primary/20 text-sm font-bold leading-normal tracking-wide text-primary transition-colors hover:bg-primary/30">Add</button>
+</div>
+<div class="flex w-40 flex-none flex-col items-start gap-2 rounded-xl border border-border-light bg-card-light p-3 shadow-sm dark:border-border-dark dark:bg-card-dark">
+<img class="aspect-video w-full rounded-lg object-cover" data-alt="Grilled chicken breast with asparagus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoxXgvPqwtd7_xjS4DUCCrrm0EhzTxZQekFUX2XNSYdFdi_nrLerVAJXimGbad9yz1LkU3i18nqC7l4zbvH8K5hemRgLQnopbdhNZKenezNbvkaYP-Jub_3Ej3t6WlM5Szffm6g979oNTPhQUI4GzZClxg-uGBOaw25yLjvSE9Jjxw6rLbqpLBLC_M5Ivy2fyDRfy9QyZvHGgvM4eJK87mkSJNSSW8ZICT-oz9-EUyLwcwMHiBsyuSEJVVQg9fjB6KSxt-Dt98Ln0"/>
+<h3 class="font-semibold text-text-light dark:text-text-dark">Grilled Chicken</h3>
+<div class="flex items-center gap-1.5 text-xs text-text-muted-light dark:text-text-muted-dark">
+<span class="material-symbols-outlined text-base text-primary">energy_savings_leaf</span>
+<span>Low GI</span>
+<span class="text-text-muted-light/50 dark:text-text-muted-dark/50">•</span>
+<span>5g Carbs</span>
+</div>
+<button class="mt-1 flex h-9 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg bg-primary/20 text-sm font-bold leading-normal tracking-wide text-primary transition-colors hover:bg-primary/30">Add</button>
+</div>
+</div>
+</div>
+<div class="flex-grow">
+<h2 class="pb-2 pt-2 text-xl font-bold leading-tight tracking-[-0.015em] text-text-light dark:text-text-dark">Today's Log</h2>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between rounded-xl border border-border-light bg-card-light p-3 shadow-sm dark:border-border-dark dark:bg-card-dark">
+<div>
+<p class="font-semibold text-text-light dark:text-text-dark">Scrambled Eggs (2)</p>
+<p class="text-sm text-text-muted-light dark:text-text-muted-dark">Breakfast • 2g Carbs</p>
+</div>
+<button class="flex items-center justify-center rounded-full p-2 hover:bg-black/5 dark:hover:bg-white/5">
+<span class="material-symbols-outlined text-base text-text-muted-light dark:text-text-muted-dark">more_horiz</span>
+</button>
+</div>
+<div class="flex items-center justify-between rounded-xl border border-border-light bg-card-light p-3 shadow-sm dark:border-border-dark dark:bg-card-dark">
+<div>
+<p class="font-semibold text-text-light dark:text-text-dark">Whole Wheat Toast (1 slice)</p>
+<p class="text-sm text-text-muted-light dark:text-text-muted-dark">Breakfast • 15g Carbs</p>
+</div>
+<button class="flex items-center justify-center rounded-full p-2 hover:bg-black/5 dark:hover:bg-white/5">
+<span class="material-symbols-outlined text-base text-text-muted-light dark:text-text-muted-dark">more_horiz</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<footer class="fixed bottom-0 left-0 right-0 z-10 mx-auto max-w-md">
+<div class="flex justify-around border-t border-border-light bg-card-light/80 p-2 backdrop-blur-sm dark:border-border-dark dark:bg-card-dark/80">
+<a class="flex h-14 w-full flex-col items-center justify-center text-text-muted-light transition-colors hover:text-primary dark:text-text-muted-dark dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-xs font-medium">Home</span>
+</a>
+<a class="flex h-14 w-full flex-col items-center justify-center text-primary dark:text-primary" href="#">
+<span class="material-symbols-outlined fill">restaurant</span>
+<span class="text-xs font-bold">Food Log</span>
+</a>
+<a class="flex h-14 w-full flex-col items-center justify-center text-text-muted-light transition-colors hover:text-primary dark:text-text-muted-dark dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">sensors</span>
+<span class="text-xs font-medium">Sensor</span>
+</a>
+<a class="flex h-14 w-full flex-col items-center justify-center text-text-muted-light transition-colors hover:text-primary dark:text-text-muted-dark dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-xs font-medium">Settings</span>
+</a>
+</div>
+</footer>
+</div>
+</body></html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign Up - Diamate</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+<script>tailwind.config = {darkMode: "class", theme: {extend: {colors: {primary: "#39E079", success: "#50E3C2", danger: "#D0021B", "background-light": "#f6f8f7", "background-dark": "#122017", "card-light": "#FFFFFF", "card-dark": "#161b22", "border-light": "#e1e4e8", "border-dark": "#30363d", "text-light-primary": "#24292e", "text-light-secondary": "#586069", "text-dark-primary": "#c9d1d9", "text-dark-secondary": "#8b949e"}, fontFamily: {display: "Lexend"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}}}};</script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light-primary dark:text-text-dark-primary">
+<div class="flex min-h-screen">
+<main class="w-full flex flex-col items-center justify-center p-6 sm:p-8 lg:p-12">
+<div class="w-full max-w-md">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-2xl">water_drop</span>
+</div>
+<h1 class="text-2xl font-bold">Diamate</h1>
+</div>
+<h2 class="text-3xl font-bold tracking-tight">Create your account</h2>
+<p class="text-text-light-secondary dark:text-text-dark-secondary mt-2">Start your journey to better diabetes management.</p>
+<div class="mt-8 space-y-5">
+<label class="flex flex-col">
+<span class="text-sm font-medium pb-2 text-text-light-secondary dark:text-text-dark-secondary">Full Name</span>
+<input class="form-input flex w-full min-w-0 flex-1 rounded-lg text-text-light-primary dark:text-text-dark-primary focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark h-12 p-3 text-sm" placeholder="e.g. Alex Johnson" type="text"/>
+</label>
+<label class="flex flex-col">
+<span class="text-sm font-medium pb-2 text-text-light-secondary dark:text-text-dark-secondary">Email Address</span>
+<input class="form-input flex w-full min-w-0 flex-1 rounded-lg text-text-light-primary dark:text-text-dark-primary focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark h-12 p-3 text-sm" placeholder="you@example.com" type="email"/>
+</label>
+<label class="flex flex-col">
+<span class="text-sm font-medium pb-2 text-text-light-secondary dark:text-text-dark-secondary">Password</span>
+<input class="form-input flex w-full min-w-0 flex-1 rounded-lg text-text-light-primary dark:text-text-dark-primary focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark h-12 p-3 text-sm" placeholder="Create a strong password" type="password"/>
+</label>
+<label class="flex flex-col">
+<span class="text-sm font-medium pb-2 text-text-light-secondary dark:text-text-dark-secondary">Phone Number</span>
+<input class="form-input flex w-full min-w-0 flex-1 rounded-lg text-text-light-primary dark:text-text-dark-primary focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark h-12 p-3 text-sm" placeholder="(123) 456-7890" type="tel"/>
+</label>
+</div>
+<div class="mt-6 flex flex-col gap-4">
+<button class="w-full px-5 py-3 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary/90 transition-colors">Create Account</button>
+<div class="relative flex items-center">
+<div class="flex-grow border-t border-border-light dark:border-border-dark"></div>
+<span class="flex-shrink mx-4 text-xs text-text-light-secondary dark:text-text-dark-secondary">OR</span>
+<div class="flex-grow border-t border-border-light dark:border-border-dark"></div>
+</div>
+<button class="w-full flex items-center justify-center gap-3 px-5 py-3 rounded-lg border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark text-text-light-primary dark:text-text-dark-primary text-sm font-semibold hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<svg class="w-5 h-5" role="img" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Google</title><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.85 3.18-1.73 4.1-1.02 1.02-2.37 2.04-4.58 2.04-3.86 0-7-3.14-7-7s3.14-7 7-7c2.1 0 3.54.84 4.38 1.62l2.82-2.82C18.04 2.25 15.47 1 12.48 1 5.88 1 1 5.98 1 12.5S5.88 24 12.48 24c6.9 0 11.48-4.8 11.48-11.72 0-.78-.08-1.56-.22-2.36h-9.8z" fill="#4285F4"></path></svg>
+                        Continue with Google
+                    </button>
+</div>
+<p class="text-xs text-text-light-secondary dark:text-text-dark-secondary mt-6 text-center">
+                    By creating an account, you agree to our <a class="font-medium text-primary hover:underline" href="#">Terms of Service</a> and <a class="font-medium text-primary hover:underline" href="#">Privacy Policy</a>.
+                </p>
+</div>
+</main>
+</div>
+</body></html>

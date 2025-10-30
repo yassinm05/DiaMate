@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Diamate - User Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#19e668",
+              "background-light": "#f6f8f7",
+              "background-dark": "#112117",
+            },
+            fontFamily: {
+              "display": ["Lexend", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-display">
+<div class="relative flex h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-hidden">
+<div class="flex h-full min-w-0 flex-1">
+<aside class="flex h-full min-w-[260px] flex-col justify-between p-4 sticky top-0">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3 p-2">
+<img alt="Diamate logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJuVPkIT4iVNgED5jDLctTN0JVjqcaCs1Dct5lyJDBx0sWyHalkKryQS6QHoFo2SglRu1e9CzMW56zWAPp71Qr33hXVjFfC9m8v0ndIzbwMS8GSMwSUGeeT39MTaPw-CPS1_B_x9rLZEmqBXMWBhY5ncNdVPNl2QTM0-Kj5A_l6snRhA8HLrUEWRRroQxyb74p7lsMcMs44t5WWH1E1CBhL5k-eyrNKNK15Cm4zHCNOan2yDSdBEY1H7_YCptr04FCbdbCDy9iInYs"/>
+<h1 class="text-white text-xl font-bold">Diamate</h1>
+</div>
+<nav class="flex flex-1 flex-col mt-4">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-white/70">home</span>
+<p class="text-sm font-medium leading-normal">Home</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-white/70">restaurant</span>
+<p class="text-sm font-medium leading-normal">Food Log</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-white/70">directions_run</span>
+<p class="text-sm font-medium leading-normal">Activity</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-white/70">lab_profile</span>
+<p class="text-sm font-medium leading-normal">Reports</p>
+</a>
+</div>
+</nav>
+</div>
+<div class="flex flex-col">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-white/70">notifications</span>
+<p class="text-sm font-medium leading-normal">Notifications</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20" href="#">
+<span class="material-symbols-outlined fill text-primary">settings</span>
+<p class="text-primary text-sm font-medium leading-normal">Settings</p>
+</a>
+</div>
+<div class="flex flex-col gap-4 border-t border-white/10 pt-4 mt-4">
+<div class="flex items-center gap-3 p-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User's profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA0R5l2AuWKjeKlp8RwAkjq-YcNvGcK_D2zxVCWciyk_Y_nsNzbXrHPyBVJzUFZ3xs4GW0OtDwA9pIc1nfNcScfX27VJGi7Y_rF8SD-rXgX4CYWUau_48ZZwrSl1uTQjF9eK9_MovOwZaHAq1YaZ0atOWslSfFaa9GDgLdHCiZe00kbKWVzsWA5Xq4Mcxcf9ZxTIYbnhoyr11BrEvHpOq_R8-Xz3QgMUTrGNxS1W-mMJwW29_ZyHY4YaztPobkHyT1xNx9eIfmPhoUf");'></div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-medium leading-normal">Yousef Elaqqad</h1>
+<p class="text-[#93c8a7] text-sm font-normal leading-normal">yousefelaqqad@gmail.com</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 overflow-y-auto">
+<div class="mx-auto max-w-4xl p-6">
+<header class="flex flex-wrap justify-between gap-3 pb-6">
+<p class="text-white text-3xl font-bold leading-tight tracking-tight">Settings</p>
+</header>
+<div class="flex flex-col gap-8">
+<section>
+<h2 class="text-white text-xl font-semibold leading-tight tracking-tight pb-3 pt-4 border-b border-white/10">Personal Details</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+<label class="flex flex-col">
+<p class="text-white/80 text-sm font-medium leading-normal pb-2">Full Name</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border-none bg-[#244732]/50 h-12 placeholder:text-[#93c8a7]/60 px-4 text-sm font-normal leading-normal" value="Yousef Elaqqad"/>
+</label>
+<label class="flex flex-col">
+<p class="text-white/80 text-sm font-medium leading-normal pb-2">Email Address</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white/70 focus:outline-0 focus:ring-2 focus:ring-primary/50 border-none bg-[#244732]/30 h-12 placeholder:text-[#93c8a7]/60 px-4 text-sm font-normal leading-normal cursor-not-allowed" readonly="" value="yousefelaqqad@gmail.com"/>
+</label>
+</div>
+</section>
+<section>
+<h2 class="text-white text-xl font-semibold leading-tight tracking-tight pb-3 pt-4 border-b border-white/10">Health Information</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+<label class="flex flex-col">
+<p class="text-white/80 text-sm font-medium leading-normal pb-2">Diabetes Type</p>
+<select class="form-select flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border-none bg-[#244732]/50 h-12 px-4 text-sm font-normal leading-normal appearance-none bg-no-repeat bg-right-4" style="background-image: url(&quot;data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2393c8a7' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e&quot;); background-position: right 1rem center; background-size: 1.5em 1.5em;">
+<option class="bg-background-dark">Type 1</option>
+<option class="bg-background-dark">Type 2</option>
+<option class="bg-background-dark">Gestational</option>
+<option class="bg-background-dark">Other</option>
+</select>
+</label>
+<label class="flex flex-col">
+<p class="text-white/80 text-sm font-medium leading-normal pb-2">Sensor ID</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border-none bg-[#244732]/50 h-12 placeholder:text-[#93c8a7]/60 px-4 text-sm font-normal leading-normal" placeholder="Enter your sensor ID" type="text"/>
+</label>
+</div>
+</section>
+<section>
+<h2 class="text-white text-xl font-semibold leading-tight tracking-tight pb-3 pt-4 border-b border-white/10">Password</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-end mt-4">
+<label class="flex flex-col">
+<p class="text-white/80 text-sm font-medium leading-normal pb-2">New Password</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border-none bg-[#244732]/50 h-12 placeholder:text-[#93c8a7]/60 px-4 text-sm font-normal leading-normal" placeholder="Enter new password" type="password"/>
+</label>
+<label class="flex flex-col">
+<p class="text-white/80 text-sm font-medium leading-normal pb-2">Confirm New Password</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border-none bg-[#244732]/50 h-12 placeholder:text-[#93c8a7]/60 px-4 text-sm font-normal leading-normal" placeholder="Confirm new password" type="password"/>
+</label>
+</div>
+<div class="mt-4">
+<button class="flex items-center justify-center gap-2 w-auto cursor-pointer whitespace-nowrap rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold leading-normal text-black transition-all hover:bg-primary/90">Update Password</button>
+</div>
+</section>
+<section>
+<h2 class="text-white text-xl font-semibold leading-tight tracking-tight pb-3 pt-4 border-b border-white/10">Theme</h2>
+<div class="flex flex-col gap-4 mt-4">
+<p class="text-white/70 text-sm">Choose your preferred interface theme.</p>
+<div class="flex items-center gap-2 p-1 bg-[#244732]/50 rounded-lg w-fit">
+<button class="flex items-center justify-center gap-2 h-9 w-auto cursor-pointer whitespace-nowrap rounded-md px-4 text-xs font-medium leading-normal text-white/70 transition-all hover:bg-white/10">
+<span class="material-symbols-outlined !text-base">light_mode</span>
+<span>Light</span>
+</button>
+<button class="flex items-center justify-center gap-2 h-9 w-auto cursor-pointer whitespace-nowrap rounded-md bg-primary/20 px-4 text-xs font-medium leading-normal text-primary transition-all">
+<span class="material-symbols-outlined fill !text-base">dark_mode</span>
+<span>Dark</span>
+</button>
+</div>
+</div>
+</section>
+<section>
+<h2 class="text-white text-xl font-semibold leading-tight tracking-tight pb-3 pt-4 border-b border-white/10">Logout</h2>
+<div class="mt-4">
+<button class="flex items-center justify-center gap-2 w-auto cursor-pointer whitespace-nowrap rounded-lg bg-white/5 px-4 py-2.5 text-sm font-semibold leading-normal text-white transition-all hover:bg-white/10">
+<span class="material-symbols-outlined">logout</span>
+<span>Logout</span>
+</button>
+</div>
+</section>
+<section>
+<h2 class="text-red-400 text-xl font-semibold leading-tight tracking-tight pb-3 pt-4 border-b border-red-500/30">Delete Account</h2>
+<div class="flex flex-col gap-4 rounded-lg border border-red-500/30 bg-red-500/10 p-4 mt-4">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-red-400 mt-0.5">warning</span>
+<div>
+<h3 class="text-red-300 font-bold text-sm">This action is permanent and cannot be undone</h3>
+<p class="text-red-300/80 text-sm mt-1">Deleting your account will permanently remove all your data, including your health logs, reports, and personal information. </p>
+</div>
+</div>
+<div class="mt-1">
+<button class="flex items-center justify-center gap-2 w-auto cursor-pointer whitespace-nowrap rounded-lg bg-red-500 px-4 py-2.5 text-sm font-semibold leading-normal text-white transition-all hover:bg-red-600">Delete My Account</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Diamate - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+<script>tailwind.config = {darkMode: "class", theme: {extend: {colors: {primary: "#39E079", success: "#50E3C2", danger: "#D0021B", "background-light": "#f6f8f7", "background-dark": "#122017", "card-light": "#FFFFFF", "card-dark": "#161b22", "border-light": "#e1e4e8", "border-dark": "#30363d", "text-light-primary": "#24292e", "text-light-secondary": "#586069", "text-dark-primary": "#c9d1d9", "text-dark-secondary": "#8b949e"}, fontFamily: {display: "Lexend"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}}}};</script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light-primary dark:text-text-dark-primary">
+<div class="flex min-h-screen w-full items-center justify-center p-4">
+<div class="w-full max-w-md">
+<div class="text-center mb-8">
+<div class="inline-flex items-center justify-center gap-3">
+<div class="w-12 h-12 bg-primary/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">
+                        water_drop
+                    </span>
+</div>
+<h1 class="text-3xl font-bold">Diamate</h1>
+</div>
+<p class="text-text-light-secondary dark:text-text-dark-secondary mt-2">Welcome back! Please sign in to your account.</p>
+</div>
+<div class="bg-card-light dark:bg-card-dark rounded-xl border border-border-light dark:border-border-dark p-6 sm:p-8">
+<form class="space-y-6">
+<div>
+<label class="block text-sm font-medium text-text-light-secondary dark:text-text-dark-secondary mb-2" for="email">Email address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-light-secondary dark:text-text-dark-secondary">
+                            mail
+                        </span>
+<input autocomplete="email" class="form-input w-full rounded-lg border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark h-12 pl-10 pr-3 text-sm focus:outline-0 focus:ring-2 focus:ring-primary/50" id="email" name="email" placeholder="you@example.com" required="" type="email"/>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<label class="block text-sm font-medium text-text-light-secondary dark:text-text-dark-secondary" for="password">Password</label>
+<a class="text-sm font-medium text-primary hover:underline" href="#">Forgot password?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-light-secondary dark:text-text-dark-secondary">
+                            lock
+                        </span>
+<input autocomplete="current-password" class="form-input w-full rounded-lg border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark h-12 pl-10 pr-3 text-sm focus:outline-0 focus:ring-2 focus:ring-primary/50" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+</div>
+</div>
+<div>
+<button class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-semibold text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary/50 transition-colors" type="submit">
+                        Sign In
+                    </button>
+</div>
+</form>
+<div class="relative my-6">
+<div aria-hidden="true" class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-border-light dark:border-border-dark"></div>
+</div>
+<div class="relative flex justify-center">
+<span class="bg-card-light dark:bg-card-dark px-2 text-sm text-text-light-secondary dark:text-text-dark-secondary">Or continue with</span>
+</div>
+</div>
+<div>
+<button class="w-full flex items-center justify-center py-3 px-4 border border-border-light dark:border-border-dark rounded-lg shadow-sm bg-card-light dark:bg-card-dark text-sm font-medium text-text-light-primary dark:text-text-dark-primary hover:bg-gray-50 dark:hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary/50 transition-colors" type="button">
+<svg class="h-5 w-5 mr-3" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_105_22)"><path d="M22.477 12.2727C22.477 11.4545 22.4045 10.6364 22.2591 9.81818H12V14.4545H18.0273C17.7545 15.9545 16.9364 17.2727 15.6591 18.1364V20.8182H19.4955C21.4318 19.0455 22.477 15.9545 22.477 12.2727Z" fill="#4285F4"></path><path d="M12 23C14.9545 23 17.4773 22.0455 19.4955 20.8182L15.6591 18.1364C14.7045 18.8182 13.4545 19.2273 12 19.2273C9.36364 19.2273 7.11364 17.5 6.25 15.2273H2.27273V17.9545C4.26364 20.9545 7.84091 23 12 23Z" fill="#34A853"></path><path d="M6.25 15.2273C5.97727 14.5455 5.81818 13.7727 5.81818 13C5.81818 12.2273 5.97727 11.4545 6.25 10.7727V8.04545H2.27273C1.45455 9.63636 1 11.2727 1 13C1 14.7273 1.45455 16.3636 2.27273 17.9545L6.25 15.2273Z" fill="#FBBC05"></path><path d="M12 6.77273C13.5909 6.77273 15.0227 7.31818 16.1591 8.36364L19.5682 4.95455C17.4773 3.02273 14.9545 2 12 2C7.84091 2 4.26364 4.04545 2.27273 7.04545L6.25 9.77273C7.11364 7.5 9.36364 5.77273 12 5.77273V6.77273Z" fill="#EA4335"></path></g><defs><clippath id="clip0_105_22"><rect fill="white" height="24" width="24"></rect></clippath></defs></svg>
+<span>Continue with Google</span>
+</button>
+</div>
+</div>
+<p class="mt-8 text-center text-sm text-text-light-secondary dark:text-text-dark-secondary">
+            Don't have an account? <a class="font-medium text-primary hover:underline" href="#">Sign up</a>
+</p>
+</div>
+</div>
+</body></html>

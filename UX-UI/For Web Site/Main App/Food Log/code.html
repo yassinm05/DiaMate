@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Diamate - Food Log</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#13ec6d",
+            "background-light": "#f6f8f7",
+            "background-dark": "#102218",
+          },
+          fontFamily: {
+            "display": ["Lexend", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+    }
+    .dark .bg-grid {
+      background-image: linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full">
+<aside class="flex w-64 flex-col gap-y-6 border-r border-white/10 bg-[#111814] p-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">diamond</span>
+<h1 class="text-white text-xl font-bold">Diamate</h1>
+</div>
+<div class="flex flex-col justify-between h-full">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-white/70 hover:bg-[#28392f]/80 hover:text-white" href="#">
+<span class="material-symbols-outlined">home</span>
+<p class="text-sm font-medium leading-normal">Home</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg bg-[#28392f] px-3 py-2 text-white hover:bg-[#28392f]/80" href="#">
+<span class="material-symbols-outlined">restaurant</span>
+<p class="text-sm font-medium leading-normal">Food Log</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-white/70 hover:bg-[#28392f]/80 hover:text-white" href="#">
+<span class="material-symbols-outlined">directions_run</span>
+<p class="text-sm font-medium leading-normal">Activity</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-white/70 hover:bg-[#28392f]/80 hover:text-white" href="#">
+<span class="material-symbols-outlined">lab_profile</span>
+<p class="text-sm font-medium leading-normal">Reports</p>
+</a>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-white/70 hover:bg-[#28392f]/80 hover:text-white" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<p class="text-sm font-medium leading-normal">Notifications</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-white/70 hover:bg-[#28392f]/80 hover:text-white" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+<div class="mt-4 flex gap-3 border-t border-white/10 pt-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDWro2AD5aH7c4zZ5582__ptD5cFBtKcLVnS63z-5Bx7d0zYDMPmbBaDtz6P3npjlwVLC3t308LZ7is6GTCWME831AhfjwzUEXfzreT19ZvdgdBFZ2ucfnmZsTUyj1RJ0FHinGdBhMPve0U7046dm2iygEBznhHcv2WTmiaTl9d8-Fw36F982tNtFu-zNiqqJEd_TGwceT5svwSO5YegmaWQgxhIAlUwewOcvUzP1ccKzbhSERGUbiieARzS05u_fPvQr33Dx_agqqm");'></div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-medium leading-normal">Yousef Elaqqad</h1>
+<p class="text-[#9db9a8] text-sm font-normal leading-normal">yousefelaqqad@gmail.com</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 overflow-y-auto">
+<div class="p-8">
+<div class="flex flex-col gap-2">
+<h1 class="text-white text-4xl font-black leading-tight tracking-[-0.033em]">Food Log</h1>
+<p class="text-[#9db9a8] text-base font-normal leading-normal">Log &amp; View Meals</p>
+</div>
+<div class="mt-8 flex flex-col gap-8">
+<div class="grid grid-cols-1 gap-6 rounded-xl border border-[#3b5445] bg-[#1A2D22] p-6 lg:grid-cols-3">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-medium text-white/80">Carbs</h3>
+<p class="text-sm font-medium text-white">120g / 150g</p>
+</div>
+<div class="h-2 w-full rounded-full bg-white/10">
+<div class="h-2 rounded-full bg-primary" style="width: 80%"></div>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-medium text-white/80">Protein</h3>
+<p class="text-sm font-medium text-white">40g / 60g</p>
+</div>
+<div class="h-2 w-full rounded-full bg-white/10">
+<div class="h-2 rounded-full bg-primary" style="width: 66.66%"></div>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-medium text-white/80">Fats</h3>
+<p class="text-sm font-medium text-white">30g / 50g</p>
+</div>
+<div class="h-2 w-full rounded-full bg-white/10">
+<div class="h-2 rounded-full bg-primary" style="width: 60%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-[#1A2D22] border border-[#3b5445]">
+<span class="material-symbols-outlined text-primary">search</span>
+<input class="w-full bg-transparent text-white placeholder-white/50 focus:outline-none focus:ring-0 text-sm" placeholder="Search for food like 'Apple' or 'Chicken Salad'" type="text"/>
+</div>
+<div class="bg-[#1A2D22] border border-[#3b5445] rounded-xl p-6">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-2xl">auto_awesome</span>
+<h3 class="text-white text-base font-bold leading-normal">Meal ideas for you</h3>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+<div class="flex flex-col gap-3 rounded-lg overflow-hidden bg-[#28392f]/60">
+<div class="bg-center bg-no-repeat aspect-video bg-cover" data-alt="Grilled Salmon with Asparagus" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC7NQ6HO_5AkimskWhxU2sqwmOKFZ3GVaY2OBgxnR1St0geHUztIy0w7Z0xBAUIV-wRG6aM_GAAq6nXDLU4_tfHcJL_CFnMBefjESkeWSZw84Cd6N1DFucGh8QZ0_IYStzGxGYvJUDL7viQW-I42MHU7tWcV_3qS3xikGMMJ3h4slpTUAZCzuFBYszboDENZPaSo6KtwXfQanuXLLwNlRNuQECd3SElzAbLeNyKj3C2zSVSebOHlzDklYvyIqjhRfPwpvIRnG7N_c9b");'></div>
+<div class="p-4 pt-0 flex flex-col flex-1">
+<h4 class="font-semibold text-white/90 leading-tight">Grilled Salmon &amp; Asparagus</h4>
+<p class="text-white/60 text-sm mt-1 mb-4 flex-1">Lean protein and fiber to help stabilize glucose levels.</p>
+<button class="w-full flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-md h-9 px-3 bg-primary/20 text-primary text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/30">
+<span class="material-symbols-outlined text-base">add</span>
+<span class="truncate">Add to Log</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-3 rounded-lg overflow-hidden bg-[#28392f]/60">
+<div class="bg-center bg-no-repeat aspect-video bg-cover" data-alt="Quinoa Salad with Chickpeas" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAhY_2b0mPWhJR3wsaGPdjCV-rUUfxtxEoEHwzpBprd8w847DdOODYn0yO4RnUZ2JVSod3a5wczYFCJnnMKc-mdKqs6ufXJEtEohY0rc6Om-W1p9-5t3mG3oeHnrhaLIShDX39JJ6xjAGzKOpshIJeBr7LWEmLy8qbYMih5OTxuSkJw0zgBzB0zbhh-pyCa269YszSv4IWnM6Z6_hdgPJRSzhOsS9G-gny4DpQIisfwPCQyVWgipSV5yNJoQJpsE3bQbpGlgbgfNip1");'></div>
+<div class="p-4 pt-0 flex flex-col flex-1">
+<h4 class="font-semibold text-white/90 leading-tight">Quinoa Salad with Chickpeas</h4>
+<p class="text-white/60 text-sm mt-1 mb-4 flex-1">A complex carb and plant-based protein powerhouse.</p>
+<button class="w-full flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-md h-9 px-3 bg-primary/20 text-primary text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/30">
+<span class="material-symbols-outlined text-base">add</span>
+<span class="truncate">Add to Log</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-3 rounded-lg overflow-hidden bg-[#28392f]/60">
+<div class="bg-center bg-no-repeat aspect-video bg-cover" data-alt="Greek Yogurt with Berries" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCP0eNZs49KnvEiXqcbvpnp2cFx1NKoEwtxoUtIetVOQzQoWtHqxm9P6tl7QtFBiRwbRfHI6gR2-fKxvrmUF4uvXYkSzbwyLJdexeil0k_zK6_dB8EIogqeydNA48uF9u5-zptfv6t_O_v3p39uYxcQhTcJvIvK3xduD1XKSoIFniq4Pdofk_wuKsl5LNTH8fERF1A0HVROkDwVz4N8Yh3sIId5u9_s_bTYlb6oH5L1pmYLCCL6dq5Csv5vp5aBnbbpnoZWWa8U9IL2");'></div>
+<div class="p-4 pt-0 flex flex-col flex-1">
+<h4 class="font-semibold text-white/90 leading-tight">Greek Yogurt with Berries</h4>
+<p class="text-white/60 text-sm mt-1 mb-4 flex-1">Low-glycemic fruit and protein for a perfect snack.</p>
+<button class="w-full flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-md h-9 px-3 bg-primary/20 text-primary text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/30">
+<span class="material-symbols-outlined text-base">add</span>
+<span class="truncate">Add to Log</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-3 rounded-lg overflow-hidden bg-[#28392f]/60">
+<div class="bg-center bg-no-repeat aspect-video bg-cover" data-alt="Avocado Toast on Whole Wheat" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAmo2g9-BFcRZVBuOjwUulECPlSa0pdYxPaaooYYlQF06ekS86l01-Kor2NPfDP6tjCaHkVGSQHQ3iuUPuFfZuxxHu47QpjTl6CAhmGzrinpB31B2qbSisSJkEAmQdhHRxWh-n1aa6Ur0_paLsLmjqyUDEns4UO7GxdLEmNBjFaWj64ZoiROKruDAi_gguFRrpqBhmUzdK-nkSGzhW8C7V0j5aE6FoxFz5QrgKU09UixHix8J0i5mENeibIVgx4nNeYUtClFtckawSA");'></div>
+<div class="p-4 pt-0 flex flex-col flex-1">
+<h4 class="font-semibold text-white/90 leading-tight">Avocado Toast</h4>
+<p class="text-white/60 text-sm mt-1 mb-4 flex-1">Healthy fats and whole grains for sustained energy.</p>
+<button class="w-full flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-md h-9 px-3 bg-primary/20 text-primary text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/30">
+<span class="material-symbols-outlined text-base">add</span>
+<span class="truncate">Add to Log</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

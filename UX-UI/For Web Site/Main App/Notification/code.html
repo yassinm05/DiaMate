@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Diamate Notifications</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#13ec6d",
+            "background-light": "#f6f8f7",
+            "background-dark": "#102218",
+          },
+          fontFamily: {
+            "display": ["Lexend", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full flex-col">
+<div class="flex h-full w-full flex-1">
+<aside class="flex w-64 flex-col gap-y-6 border-r border-white/10 bg-[#111814] p-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">
+            diamond
+          </span>
+<h1 class="text-white text-xl font-bold">Diamate</h1>
+</div>
+<div class="flex flex-col justify-between h-full">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-white/70 hover:bg-[#28392f]/80 hover:text-white" href="#">
+<span class="material-symbols-outlined">
+                home
+              </span>
+<p class="text-sm font-medium leading-normal">Home</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-white/70 hover:bg-[#28392f]/80 hover:text-white" href="#">
+<span class="material-symbols-outlined">
+                restaurant
+              </span>
+<p class="text-sm font-medium leading-normal">Food Log</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-white/70 hover:bg-[#28392f]/80 hover:text-white" href="#">
+<span class="material-symbols-outlined">
+                directions_run
+              </span>
+<p class="text-sm font-medium leading-normal">Activity</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-white/70 hover:bg-[#28392f]/80 hover:text-white" href="#">
+<span class="material-symbols-outlined">
+                lab_profile
+              </span>
+<p class="text-sm font-medium leading-normal">Reports</p>
+</a>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 rounded-lg bg-[#28392f] px-3 py-2 text-white hover:bg-[#28392f]/80" href="#">
+<span class="material-symbols-outlined">
+                notifications
+              </span>
+<p class="text-sm font-medium leading-normal">Notifications</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-white/70 hover:bg-[#28392f]/80 hover:text-white" href="#">
+<span class="material-symbols-outlined">
+                settings
+              </span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+<div class="mt-4 flex gap-3 border-t border-white/10 pt-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDWro2AD5aH7c4zZ5582__ptD5cFBtKcLVnS63z-5Bx7d0zYDMPmbBaDtz6P3npjlwVLC3t308LZ7is6GTCWME831AhfjwzUEXfzreT19ZvdgdBFZ2ucfnmZsTUyj1RJ0FHinGdBhMPve0U7046dm2iygEBznhHcv2WTmiaTl9d8-Fw36F982tNtFu-zNiqqJEd_TGwceT5svwSO5YegmaWQgxhIAlUwewOcvUzP1ccKzbhSERGUbiieARzS05u_fPvQr33Dx_agqqm");'></div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-medium leading-normal">Yousef Elaqqad</h1>
+<p class="text-[#9db9a8] text-sm font-normal leading-normal">yousefelaqqad@gmail.com</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 overflow-y-auto">
+<div class="p-8">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex flex-col gap-2">
+<h1 class="text-white text-4xl font-black leading-tight tracking-[-0.033em]">Notifications</h1>
+<p class="text-[#9db9a8] text-base font-normal leading-normal">Your important alerts, reminders, and messages.</p>
+</div>
+<div class="flex flex-1 justify-end gap-3 flex-wrap">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-[#28392f] text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-[#3b5445]">
+<span class="material-symbols-outlined text-base">
+                  done_all
+                </span>
+<span class="truncate">Mark all as read</span>
+</button>
+</div>
+</div>
+<div class="mt-8 flex flex-col gap-6 max-w-4xl mx-auto">
+<div>
+<h2 class="text-[#9db9a8] text-sm font-bold uppercase tracking-wider mb-3">Today</h2>
+<div class="flex flex-col gap-3">
+<div class="flex items-start gap-4 p-4 rounded-xl bg-[#1A2D22] border border-[#3b5445]">
+<div class="flex size-10 items-center justify-center rounded-full bg-red-500/20 text-red-400 shrink-0">
+<span class="material-symbols-outlined">dangerous</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-white">High Glucose Alert</p>
+<p class="text-[#9db9a8] text-sm mt-1">Your glucose level is 185 mg/dL. Consider a short walk or drinking water.</p>
+<p class="text-white/50 text-xs mt-2">15 mins ago</p>
+</div>
+<button class="text-white/50 hover:text-white">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex items-start gap-4 p-4 rounded-xl bg-[#1A2D22] border border-transparent">
+<div class="flex size-10 items-center justify-center rounded-full bg-primary/20 text-primary shrink-0">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-white">AI Advice</p>
+<p class="text-[#9db9a8] text-sm mt-1">Based on your recent activity, a snack with protein could help prevent a low later. How about some almonds?</p>
+<p class="text-white/50 text-xs mt-2">1 hour ago</p>
+</div>
+<button class="text-white/50 hover:text-white">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex items-start gap-4 p-4 rounded-xl bg-[#1A2D22] border border-transparent">
+<div class="flex size-10 items-center justify-center rounded-full bg-blue-500/20 text-blue-400 shrink-0">
+<span class="material-symbols-outlined">pill</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-white">Medication Reminder</p>
+<p class="text-[#9db9a8] text-sm mt-1">Time to take your Metformin (500mg).</p>
+<div class="flex gap-2 mt-3">
+<button class="text-sm font-medium px-3 py-1 rounded-md bg-[#28392f] hover:bg-[#3b5445] text-white">Snooze</button>
+<button class="text-sm font-medium px-3 py-1 rounded-md bg-primary hover:bg-primary/80 text-black">Mark as Taken</button>
+</div>
+</div>
+<button class="text-white/50 hover:text-white self-start">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+</div>
+<div>
+<h2 class="text-[#9db9a8] text-sm font-bold uppercase tracking-wider mb-3">Yesterday</h2>
+<div class="flex flex-col gap-3">
+<div class="flex items-start gap-4 p-4 rounded-xl bg-[#1A2D22]/60">
+<div class="flex size-10 items-center justify-center rounded-full bg-yellow-500/20 text-yellow-400 shrink-0">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-white/70">Low Glucose Alert</p>
+<p class="text-[#9db9a8]/70 text-sm mt-1">Your glucose level was 68 mg/dL.</p>
+<p class="text-white/40 text-xs mt-2">Dismissed</p>
+</div>
+<span class="material-symbols-outlined text-white/40">check_circle</span>
+</div>
+<div class="flex items-start gap-4 p-4 rounded-xl bg-[#1A2D22]/60">
+<div class="flex size-10 items-center justify-center rounded-full bg-purple-500/20 text-purple-400 shrink-0">
+<span class="material-symbols-outlined">update</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-white/70">System Update</p>
+<p class="text-[#9db9a8]/70 text-sm mt-1">Your Diamate app has been updated with new reporting features.</p>
+<p class="text-white/40 text-xs mt-2">Dismissed</p>
+</div>
+<span class="material-symbols-outlined text-white/40">check_circle</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+
+</body></html>

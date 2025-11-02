@@ -12,6 +12,7 @@ import {
   FaSearch,
 } from "react-icons/fa";
 import { FaRepeat, FaShareNodes } from "react-icons/fa6";
+import { useNavigate } from "react-router-dom";
 
 // Map string names from settings.js to actual React Icons components
 const IconMap = {
@@ -29,7 +30,7 @@ const IconMap = {
 const Interface = () => {
   const [activeCard, setActiveCard] = React.useState(1);
   const [darkMode, setDarkMode] = React.useState("light");
-
+  const navigate = useNavigate();
   return (
     <div
       className={`
@@ -69,6 +70,9 @@ const Interface = () => {
             className={`p-2 ${
               darkMode === "dark" ? `${settings.bg_dark_gray} rounded` : ""
             }`}
+            onClick={() => {
+              navigate("/login");
+            }}
           >
             Log In
           </button>
@@ -76,6 +80,7 @@ const Interface = () => {
             className={`p-2 rounded ${settings.bg_green} ${
               darkMode === "dark" ? "font-bold text-black" : ""
             }`}
+            onClick={() => navigate("/registration")}
           >
             Sign Up
           </button>
@@ -94,7 +99,7 @@ const Interface = () => {
             </h2>
             <p
               className={`mb-5 ${
-                darkMode === "dark" ? settings.text_white : settings.text_gray
+                darkMode === "dark" ? settings.text_gray : ""
               }`}
             >
               The AI-powered assistant and continuous glucose monitor that
@@ -137,7 +142,13 @@ const Interface = () => {
                     {IconComponent && <IconComponent />}
                   </span>
                   <h3 className="font-bold text-xl">{item.title}</h3>
-                  <p>{item.description}</p>
+                  <p
+                    className={`${
+                      darkMode === "dark" ? `${settings.text_gray}` : ""
+                    }`}
+                  >
+                    {item.description}
+                  </p>
                 </div>
               );
             })}
@@ -146,7 +157,11 @@ const Interface = () => {
           <h2 className="font-bold mt-10 sm:mt-20 text-3xl sm:text-4xl text-center px-4">
             Personalized Care at Your Fingertips
           </h2>
-          <p className="text-center max-w-xl px-4">
+          <p
+            className={`text-center max-w-xl px-4 ${
+              darkMode === "dark" ? settings.text_gray : ""
+            }`}
+          >
             Diamate is more than just a monitor. It's a smart companion that
             learns about you to provide the support you need, exactly when you
             need it.
@@ -163,7 +178,11 @@ const Interface = () => {
               <h3 className="font-bold mt-5 text-xl">
                 Your Personal AI Helper
               </h3>
-              <p className="max-w-md md:text-start">
+              <p
+                className={`max-w-md md:text-start ${
+                  darkMode === "dark" ? settings.text_gray : ""
+                }`}
+              >
                 Get intelligent meal suggestions, activity recommendations, and
                 predictive alerts to prevent glucose spikes and drops.
               </p>
@@ -179,7 +198,11 @@ const Interface = () => {
               <h3 className="font-bold mt-5 text-xl">
                 The Seamless Arm Sensor
               </h3>
-              <p className="max-w-md md:text-start">
+              <p
+                className={`max-w-md md:text-start ${
+                  darkMode === "dark" ? settings.text_gray : ""
+                }`}
+              >
                 Our easy-to-use sensor provides continuous monitoring without
                 painful finger pricks. Data syncs effortlessly to your app.
               </p>
@@ -202,7 +225,11 @@ const Interface = () => {
           <h2 className="font-bold mt-10 sm:mt-20 text-3xl text-center sm:text-4xl">
             Ready to Simplify Your Life?
           </h2>
-          <p className="max-w-3xl text-center text-lg px-4">
+          <p
+            className={`max-w-3xl text-center text-lg px-4 ${
+              darkMode === "dark" ? settings.text_gray : ""
+            }`}
+          >
             Join thousands of others who are taking control of their diabetes
             with smarter, personalized care. Get started with Diamate today.
           </p>
@@ -210,6 +237,7 @@ const Interface = () => {
             className={`font-bold mb-10 p-3 text-xl rounded-lg w-60 ${
               settings.bg_green
             } ${darkMode === "dark" ? "text-black" : ""}`}
+            onClick={() => navigate("/registration")}
           >
             Sign Up Now
           </button>
@@ -222,7 +250,7 @@ const Interface = () => {
           </h2>
           <p
             className={`max-w-3xl mx-auto text-center text-lg px-4 ${
-              darkMode === "dark" ? settings.text_white : settings.text_gray
+              darkMode === "dark" ? settings.text_gray : ""
             }`}
           >
             Discover how Diamate's intelligent features work together to provide
@@ -247,7 +275,13 @@ const Interface = () => {
                     />
                   )}
                   <h3 className="font-bold my-2 text-xl">{feature.title}</h3>
-                  <p>{feature.description}</p>
+                  <p
+                    className={`${
+                      darkMode === "dark" ? settings.text_gray : ""
+                    }`}
+                  >
+                    {feature.description}
+                  </p>
                 </div>
               );
             })}
@@ -277,13 +311,7 @@ const Interface = () => {
                       )}
                       {feature.title}
                     </h3>
-                    <p
-                      className={`text-base ${
-                        darkMode === "dark"
-                          ? `${settings.text_white}`
-                          : `${settings.text_gray}`
-                      }`}
-                    >
+                    <p className={`text-base ${settings.text_gray}`}>
                       {feature.description}
                     </p>
                   </li>

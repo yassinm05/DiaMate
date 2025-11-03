@@ -4,7 +4,27 @@ const settings = {
   intro: "./src/assets/intro.png",
   sensor: "./src/assets/sensor.png",
   phone: "./src/assets/phone.png",
-  darkMode: "bg-[#122017]",
+
+  // --- Theme Colors and Utility Classes (Updated from code.html for dashboard look) ---
+  // Backgrounds
+  darkMode: "bg-[#102218]", // Main background color from code.html background-dark
+  sidebarBg: "bg-[#111814]", // Sidebar background color from code.html aside
+  activeBg: "bg-[#28392f]", // Active link/chat bubble background color
+  hoverBg: "hover:bg-[#28392f]/80", // Hover background color
+
+  // Dashboard Card Colors
+  cardBg: "bg-[#1A2D22]", // Background for Glucose/Chat cards
+  cardBorder: "border-[#3b5445]", // Border/Divider color for cards and chat box
+  timeFilterActiveBg: "bg-[#3b5445]", // Background for the active time filter button (e.g., 12h)
+
+  // Text & Borders
+  accentGreen: "text-[#13ec6d]", // Primary color from code.html, used for accents
+  borderDark: "border-white/10", // Border color for separators (used in sidebar)
+  inactiveText: "text-white/70", // Inactive link text color
+  activeText: "text-white", // Active link text color
+  emailText: "text-[#9db9a8]", // User email text color
+
+  // Existing Utility Classes (Retained)
   bg_green: "bg-green-400",
   bg_dark_blue: "bg-[#161b22]",
   bg_dark_green: "bg-green-700",
@@ -14,6 +34,7 @@ const settings = {
   text_gray: "text-[#8b949e]",
   text_green: "text-green-400",
   text_white: "text-white",
+
   // New Dynamic Content Structures
   navigation: [
     { name: "Features", href: "#features" },

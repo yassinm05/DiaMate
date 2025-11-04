@@ -1,25 +1,42 @@
+// src/Activity.jsx
 import React from "react";
 import settings from "./settings.js";
-import Sidebar from "./components/SideBar.jsx";
+import Sidebar from "./components/SideBar.jsx"; // Assuming Sidebar exists
+import PageHeader from "./components/PageHeader.jsx"; // Assuming PageHeader exists
+import ActivityCards from "./components/ActivityCards.jsx"; // New component
+import RecentActivity from "./components/RecentActivity.jsx"; // New component
 
 const Activity = () => {
+  // Handler for the "Log Activity" button click
+  const handleLogActivityClick = () => {
+    alert("Log Activity button clicked!");
+    // In a real app, this would open a modal or navigate to a logging form
+  };
+
   return (
     <div className={`flex h-screen w-screen ${settings.darkMode}`}>
       {/* 1. Sidebar Component */}
       <Sidebar />
 
-      {/* 2. Empty Main Content Area (flex-1 ensures it fills the rest of the screen) */}
-      <main className="flex-1 p-8 overflow-y-auto">
+      {/* 2. Main Content Area */}
+      <main className="flex-1 overflow-y-auto">
         <div className="p-8">
-          <h1 className="text-white text-4xl font-black leading-tight tracking-[-0.033em]">
-            Dashboard Content
-          </h1>
-          <p
-            className={`${settings.emailText} text-base font-normal leading-normal mt-2`}
-          >
-            Your main area is empty, waiting for new components!
-          </p>
-          {/* The rest of the content area is intentionally left empty */}
+          {/* Header Section */}
+          <PageHeader
+            title="Activity"
+            subtitle="Your exercise and movement logs."
+            buttonText="New Log Activity"
+            onButtonClick={handleLogActivityClick}
+          />
+
+          {/* Activity Dashboard Content */}
+          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {/* Left/Middle Section (Activity Chart and Metrics) */}
+            <ActivityCards />
+
+            {/* Right Section (Recent Activities) */}
+            <RecentActivity />
+          </div>
         </div>
       </main>
     </div>

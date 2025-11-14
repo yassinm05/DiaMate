@@ -9,15 +9,30 @@ import {
   FaRegMoon,
   FaCalendarAlt,
   FaVenusMars,
+  FaEye,
+  FaEyeSlash,
 } from "react-icons/fa";
 import { FaGlassWaterDroplet } from "react-icons/fa6";
 import settings from "./settings";
 import { useNavigate } from "react-router-dom";
 
+// Component to display specific validation errors
+const ValidationError = ({ message, isLight }) => {
+  if (!message) return null;
+  // Class to make the error message stand out
+  const textColor = isLight ? "text-red-600" : "text-red-400";
+  return <p className={`text-xs mt-1 font-medium ${textColor}`}>{message}</p>;
+};
+
 const Registration = () => {
   const navigate = useNavigate();
   const [theme, setTheme] = useState("dark");
   const isLight = theme === "light";
+
+  const [showPassword, setShowPassword] = useState(false);
+
+  // New State for Validation Errors
+  const [validationErrors, setValidationErrors] = useState({});
 
   const [formData, setFormData] = useState({
     UserName: "",
@@ -26,9 +41,8 @@ const Registration = () => {
     SecondName: "",
     ThirdName: "",
     LastName: "",
-    FullName: "",
     DateOfBirth: "2000-01-01",
-    Gender: 1,
+    Gender: 0,
     Address: "Unknown",
     Phone: "",
     HomePhone: "",
@@ -37,34 +51,163 @@ const Registration = () => {
     Notes: "",
   });
 
+  // --- Validation Logic ---
+  const validateField = (name, value) => {
+    let error = "";
+
+    // Regular Expressions for Validation
+    const passwordRegex =
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRegex = /^\d{11}$/;
+    const nameRegex = /^[A-Za-z\s]{2,}$/; // At least 2 letters, spaces allowed
+
+    switch (name) {
+      case "FirstName":
+      case "SecondName":
+        if (!value.trim()) {
+          error = "This field is required.";
+        } else if (!nameRegex.test(value.trim())) {
+          error =
+            "Must contain at least 2 letters and no special characters or numbers.";
+        }
+        break;
+      case "UserName":
+        if (value.length < 4) {
+          error = "Username must be at least 4 characters long.";
+        }
+        break;
+      case "Email":
+        if (!emailRegex.test(value)) {
+          error = "Please enter a valid email address.";
+        }
+        break;
+      case "Phone":
+        if (!phoneRegex.test(value)) {
+          error = "Phone number must be exactly 11 digits.";
+        }
+        break;
+      case "Password":
+        if (!passwordRegex.test(value)) {
+          error =
+            "Password must be at least 8 characters, include 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character (@$!%*?&).";
+        }
+        break;
+      case "DateOfBirth":
+        const today = new Date();
+        const dob = new Date(value);
+        if (dob >= today) {
+          error = "Date of Birth cannot be today or a future date.";
+        }
+        break;
+      case "Weight":
+        const weightValue = Number(value);
+        if (weightValue < 30 || weightValue > 300) {
+          error = "Weight must be between 30 kg and 300 kg.";
+        }
+        break;
+      default:
+        break;
+    }
+
+    setValidationErrors((prevErrors) => ({
+      ...prevErrors,
+      [name]: error,
+    }));
+    return error === ""; // Return true if valid
+  };
+
+  const validateForm = () => {
+    let isValid = true;
+
+    // Check all required fields (and those with specific rules)
+    const requiredFields = [
+      "FirstName",
+      "SecondName",
+      "UserName",
+      "Email",
+      "Phone",
+      "Password",
+      "DateOfBirth",
+      "Weight",
+    ];
+
+    for (const name of requiredFields) {
+      // Run validation for each field and update the overall validity
+      if (!validateField(name, formData[name])) {
+        isValid = false;
+      }
+    }
+
+    return isValid;
+  };
+
+  // --- Handlers ---
+
   const handleChange = (e) => {
-    // Handle number conversion for Weight and Gender
-    const value =
-      e.target.name === "Weight" || e.target.name === "Gender"
-        ? Number(e.target.value)
-        : e.target.value;
-    setFormData({ ...formData, [e.target.name]: value });
+    const { name, value } = e.target;
+    const finalValue =
+      name === "Weight" || name === "Gender" ? Number(value) : value;
+
+    setFormData({ ...formData, [name]: finalValue });
+
+    // Validate the field immediately on change to provide real-time feedback
+    validateField(name, finalValue);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Split and assign names from FullName for payload consistency
-    const arrOfNames = formData.FullName.split(" ");
-    const payload = {
-      ...formData,
-      FirstName: arrOfNames[0] || "",
-      SecondName: arrOfNames[1] || "",
-      ThirdName: arrOfNames[2] || "",
-      LastName: arrOfNames[3] || "",
-    };
+    // 1. Run full form validation
+    if (!validateForm()) {
+      alert("Please fix the validation errors before submitting.");
+      return; // Stop submission if validation fails
+    }
 
-    // Clean up unnecessary keys if your backend expects a simpler object for registration
-    delete payload.FullName;
+    // Prepare the DateOfBirth field for the API (ISO 8601 / date-time format)
+    // The input provides YYYY-MM-DD. We convert it to ISO 8601 string.
+    const dateOfBirthISO = new Date(formData.DateOfBirth).toISOString();
+
+    const {
+      UserName,
+      Password,
+      FirstName,
+      SecondName,
+      ThirdName,
+      LastName,
+      DateOfBirth, // Exclude original, use formatted one
+      Gender,
+      Address,
+      Phone,
+      HomePhone,
+      Email,
+      Weight,
+      Notes,
+    } = formData;
+
+    // Construct the payload with required camelCase keys and formatted DateOfBirth
+    const payload = {
+      userName: UserName,
+      password: Password,
+      firstName: FirstName.trim(),
+      secondName: SecondName.trim(),
+      thirdName: ThirdName.trim(),
+      lastName: LastName.trim(),
+      dateOfBirth: dateOfBirthISO,
+      gender: Gender,
+      address: Address,
+      phone: Phone,
+      homePhone: HomePhone,
+      email: Email,
+      weight: Weight,
+      notes: Notes,
+      // profileImage is nullable and safely omitted as it's not collected in the form
+    };
 
     const registrationEndpoint = `${settings.API_BASE_URL}/RegisterNewUser`;
 
     try {
+      // API call remains the same
       const response = await fetch(registrationEndpoint, {
         method: "POST",
         headers: {
@@ -76,24 +219,20 @@ const Registration = () => {
       const result = await response.json();
 
       if (response.ok) {
-        // Assume the server returns { ..., token: 'jwt-token' }
         const authToken = result.token;
 
         if (authToken) {
-          // Store token securely (using localStorage is common for web apps)
           localStorage.setItem("userToken", authToken);
-          navigate("/app"); // Navigate to the main application dashboard
+          navigate("/app");
         } else {
-          // Successful registration but no token: direct to login
           navigate("/login");
         }
       } else {
-        // Handle server-side validation or internal errors
         alert(`Registration failed: ${result.message || response.statusText}`);
       }
     } catch (error) {
-      // Handle network or unexpected client-side errors
-      alert("A network error occurred. Could not reach the server.", error);
+      console.error("Registration Network Error:", error);
+      alert("A network error occurred. Could not reach the server.");
     }
   };
 
@@ -105,38 +244,50 @@ const Registration = () => {
     setTheme(isLight ? "dark" : "light");
   };
 
-  // Conditional Classes based on theme, using settings.js variables for dark theme
+  const togglePasswordVisibility = () => {
+    setShowPassword((prevShow) => !prevShow);
+  };
+
+  // Conditional Classes based on theme
   const mainBg = isLight ? "bg-gray-50" : settings.darkMode;
-  const boxBg = isLight ? "bg-white" : settings.cardBg; // Changed to cardBg for a slightly lighter box
-  const titleColor = isLight ? "text-gray-900" : settings.activeText; // Changed to activeText
-  const descriptionColor = isLight ? "text-gray-500" : settings.inactiveText; // Changed to inactiveText
-  const inputBg = isLight ? "bg-gray-100" : settings.sidebarBg; // Using sidebarBg for input background
+  const boxBg = isLight ? "bg-white" : settings.cardBg;
+  const titleColor = isLight ? "text-gray-900" : settings.activeText;
+  const descriptionColor = isLight ? "text-gray-500" : settings.inactiveText;
+  const inputBg = isLight ? "bg-gray-100" : settings.sidebarBg;
   const labelColor = isLight ? "text-gray-700" : settings.inactiveText;
   const inputTextColor = isLight ? "text-gray-900" : settings.activeText;
   const placeholderColor = isLight
     ? "placeholder-gray-400"
-    : "placeholder-white/50"; // Adjusted placeholder color for better visibility
-  const iconColor = isLight ? "text-gray-500" : settings.accentGreen; // Changed to accentGreen for better highlight
+    : "placeholder-white/50";
+  const iconColor = isLight ? "text-gray-500" : settings.accentGreen;
   const separatorBorder = isLight ? "border-gray-300" : settings.cardBorder;
-
-  // New classes for enhanced input styling (for Date, Gender, Weight)
   const enhancedSelectBg = isLight ? "bg-white" : settings.sidebarBg;
   const enhancedSelectBorder = isLight
     ? "border-gray-300"
     : settings.cardBorder;
 
+  // Function to determine border color based on validation state
+  const getInputBorderClass = (fieldName) => {
+    const error = validationErrors[fieldName];
+    if (error) {
+      return "border-red-500 focus-within:border-red-500";
+    }
+    // Default focus/hover style
+    return `border-transparent focus-within:border-2 ${settings.border_green}`;
+  };
+
   return (
     <div
       className={`relative flex flex-col items-center justify-center min-h-screen w-screen p-4 ${mainBg}`}
     >
-      {/* --- Theme Toggle Button --- */}
+      {/* ... Theme Toggle Button and Title/Description (omitted for brevity) ... */}
       <button
         onClick={toggleTheme}
         className={`absolute top-4 right-4 p-3 rounded-full transition-colors 
         ${
           isLight
             ? "text-gray-700 hover:bg-gray-200"
-            : `${settings.accentGreen} hover:bg-white/10` // Using accentGreen
+            : `${settings.accentGreen} hover:bg-white/10`
         }`}
         aria-label="Toggle theme"
       >
@@ -147,7 +298,6 @@ const Registration = () => {
         )}
       </button>
 
-      {/* --- Logo/Title Section --- */}
       <div className="flex items-center space-x-3 mb-2">
         <FaGlassWaterDroplet className={`text-3xl ${settings.accentGreen}`} />
         <h1 className={`text-4xl font-extrabold tracking-wider ${titleColor}`}>
@@ -163,33 +313,129 @@ const Registration = () => {
       <div
         className={`box p-6 sm:p-8 rounded-2xl shadow-2xl w-full max-w-sm md:max-w-md 
         ${boxBg} transition-all duration-500 hover:shadow-lg hover:shadow-green-500/30 ${
-          isLight ? "shadow-lg" : "shadow-black/50" // Adjusted shadow for dark mode
+          isLight ? "shadow-lg" : "shadow-black/50"
         }`}
       >
         <form className={`flex flex-col space-y-5`} onSubmit={handleSubmit}>
-          {/* Full Name Input */}
-          <div>
-            <label
-              htmlFor="fullNameInput"
-              className={`block mb-2 text-sm font-medium ${labelColor}`}
-            >
-              Full Name
-            </label>
-            <div
-              className={`flex items-center p-3 space-x-3 border-2 border-transparent ${inputBg} 
-              focus-within:border-2 ${settings.border_green} rounded-xl transition duration-300`}
-            >
-              <FaUser className={`${iconColor}`} />
-              <input
-                id="fullNameInput"
-                name="FullName"
-                type="text"
-                placeholder="Mohamed Adel"
-                value={formData.FullName}
-                onChange={handleChange}
-                required
-                className={`focus:outline-none ${placeholderColor} ${inputTextColor} bg-transparent w-full text-base`}
+          {/* First Name and Second Name - Required */}
+          <div className="flex justify-between gap-4">
+            {/* First Name Input */}
+            <div className="flex-1">
+              <label
+                htmlFor="firstNameInput"
+                className={`block mb-2 text-sm font-medium ${labelColor}`}
+              >
+                First Name <span className="text-red-500">*</span>
+              </label>
+              <div
+                className={`flex items-center p-3 space-x-3 border-2 ${inputBg} 
+                ${getInputBorderClass(
+                  "FirstName"
+                )} rounded-xl transition duration-300`}
+              >
+                <FaUser className={`${iconColor}`} />
+                <input
+                  id="firstNameInput"
+                  name="FirstName"
+                  type="text"
+                  placeholder="Mohamed"
+                  value={formData.FirstName}
+                  onChange={handleChange}
+                  required
+                  className={`focus:outline-none ${placeholderColor} ${inputTextColor} bg-transparent w-full text-base`}
+                />
+              </div>
+              <ValidationError
+                message={validationErrors.FirstName}
+                isLight={isLight}
               />
+            </div>
+
+            {/* Second Name Input */}
+            <div className="flex-1">
+              <label
+                htmlFor="secondNameInput"
+                className={`block mb-2 text-sm font-medium ${labelColor}`}
+              >
+                Second Name <span className="text-red-500">*</span>
+              </label>
+              <div
+                className={`flex items-center p-3 space-x-3 border-2 ${inputBg} 
+                ${getInputBorderClass(
+                  "SecondName"
+                )} rounded-xl transition duration-300`}
+              >
+                <FaUser className={`${iconColor}`} />
+                <input
+                  id="secondNameInput"
+                  name="SecondName"
+                  type="text"
+                  placeholder="Adel"
+                  value={formData.SecondName}
+                  onChange={handleChange}
+                  required
+                  className={`focus:outline-none ${placeholderColor} ${inputTextColor} bg-transparent w-full text-base`}
+                />
+              </div>
+              <ValidationError
+                message={validationErrors.SecondName}
+                isLight={isLight}
+              />
+            </div>
+          </div>
+
+          {/* Third Name and Last Name - Optional (No new validation, but kept for structure) */}
+          <div className="flex justify-between gap-4">
+            {/* Third Name Input */}
+            <div className="flex-1">
+              <label
+                htmlFor="thirdNameInput"
+                className={`block mb-2 text-sm font-medium ${labelColor}`}
+              >
+                Third Name (Optional)
+              </label>
+              <div
+                className={`flex items-center p-3 space-x-3 border-2 border-transparent ${inputBg} 
+                focus-within:border-2 ${settings.border_green} rounded-xl transition duration-300`}
+              >
+                <FaUser className={`${iconColor}`} />
+                <input
+                  id="thirdNameInput"
+                  name="ThirdName"
+                  type="text"
+                  placeholder="Hassan"
+                  value={formData.ThirdName}
+                  onChange={handleChange}
+                  className={`focus:outline-none ${placeholderColor} ${inputTextColor} bg-transparent w-full text-base`}
+                />
+              </div>
+              {/* No validation error for optional field */}
+            </div>
+
+            {/* Last Name Input */}
+            <div className="flex-1">
+              <label
+                htmlFor="lastNameInput"
+                className={`block mb-2 text-sm font-medium ${labelColor}`}
+              >
+                Last Name (Optional)
+              </label>
+              <div
+                className={`flex items-center p-3 space-x-3 border-2 border-transparent ${inputBg} 
+                focus-within:border-2 ${settings.border_green} rounded-xl transition duration-300`}
+              >
+                <FaUser className={`${iconColor}`} />
+                <input
+                  id="lastNameInput"
+                  name="LastName"
+                  type="text"
+                  placeholder="Ahmed"
+                  value={formData.LastName}
+                  onChange={handleChange}
+                  className={`focus:outline-none ${placeholderColor} ${inputTextColor} bg-transparent w-full text-base`}
+                />
+              </div>
+              {/* No validation error for optional field */}
             </div>
           </div>
 
@@ -199,11 +445,13 @@ const Registration = () => {
               htmlFor="userNameInput"
               className={`block mb-2 text-sm font-medium ${labelColor}`}
             >
-              User Name
+              User Name <span className="text-red-500">*</span>
             </label>
             <div
-              className={`flex items-center p-3 space-x-3 border-2 border-transparent ${inputBg} 
-              focus-within:border-2 ${settings.border_green} rounded-xl transition duration-300`}
+              className={`flex items-center p-3 space-x-3 border-2 ${inputBg} 
+              ${getInputBorderClass(
+                "UserName"
+              )} rounded-xl transition duration-300`}
             >
               <FaUser className={`${iconColor}`} />
               <input
@@ -217,6 +465,10 @@ const Registration = () => {
                 className={`focus:outline-none ${placeholderColor} ${inputTextColor} bg-transparent w-full text-base`}
               />
             </div>
+            <ValidationError
+              message={validationErrors.UserName}
+              isLight={isLight}
+            />
           </div>
 
           {/* Email Input */}
@@ -225,11 +477,13 @@ const Registration = () => {
               htmlFor="emailInput"
               className={`block mb-2 text-sm font-medium ${labelColor}`}
             >
-              Email Address
+              Email Address <span className="text-red-500">*</span>
             </label>
             <div
-              className={`flex items-center p-3 space-x-3 border-2 border-transparent ${inputBg} 
-              focus-within:border-2 ${settings.border_green} rounded-xl transition duration-300`}
+              className={`flex items-center p-3 space-x-3 border-2 ${inputBg} 
+              ${getInputBorderClass(
+                "Email"
+              )} rounded-xl transition duration-300`}
             >
               <FaMailBulk className={`${iconColor}`} />
               <input
@@ -243,6 +497,10 @@ const Registration = () => {
                 className={`focus:outline-none ${placeholderColor} ${inputTextColor} bg-transparent w-full text-base`}
               />
             </div>
+            <ValidationError
+              message={validationErrors.Email}
+              isLight={isLight}
+            />
           </div>
 
           {/* Phone Input */}
@@ -251,24 +509,31 @@ const Registration = () => {
               htmlFor="phoneInput"
               className={`block mb-2 text-sm font-medium ${labelColor}`}
             >
-              Phone Number
+              Phone Number <span className="text-red-500">*</span>
             </label>
             <div
-              className={`flex items-center p-3 space-x-3 border-2 border-transparent ${inputBg} 
-              focus-within:border-2 ${settings.border_green} rounded-xl transition duration-300`}
+              className={`flex items-center p-3 space-x-3 border-2 ${inputBg} 
+              ${getInputBorderClass(
+                "Phone"
+              )} rounded-xl transition duration-300`}
             >
               <FaPhone className={`${iconColor}`} />
               <input
                 id="phoneInput"
                 name="Phone"
                 type="tel"
-                placeholder="+1 555 123 4567"
+                maxLength={11}
+                placeholder="01234567890"
                 value={formData.Phone}
                 onChange={handleChange}
                 required
                 className={`focus:outline-none ${placeholderColor} ${inputTextColor} bg-transparent w-full text-base`}
               />
             </div>
+            <ValidationError
+              message={validationErrors.Phone}
+              isLight={isLight}
+            />
           </div>
 
           {/* Date of Birth Input - Enhanced Styling */}
@@ -277,11 +542,13 @@ const Registration = () => {
               htmlFor="dobInput"
               className={`block mb-2 text-sm font-medium ${labelColor}`}
             >
-              Date of Birth
+              Date of Birth <span className="text-red-500">*</span>
             </label>
             <div
-              className={`flex items-center p-3 space-x-3 border-2 border-transparent ${inputBg} 
-              focus-within:border-2 ${settings.border_green} rounded-xl transition duration-300`}
+              className={`flex items-center p-3 space-x-3 border-2 ${inputBg} 
+              ${getInputBorderClass(
+                "DateOfBirth"
+              )} rounded-xl transition duration-300`}
             >
               <FaCalendarAlt className={`${iconColor}`} />
               <input
@@ -291,24 +558,25 @@ const Registration = () => {
                 value={formData.DateOfBirth}
                 onChange={handleChange}
                 required
-                max={new Date().toISOString().split("T")[0]}
                 className={`focus:outline-none ${placeholderColor} ${inputTextColor} ${enhancedSelectBg} 
                   border-none rounded-lg w-full text-base`}
-                // Note: The input type="date" styling is notoriously difficult to fully customize across browsers.
-                // The main visual enhancement is making its background match the main input background more closely.
               />
             </div>
+            <ValidationError
+              message={validationErrors.DateOfBirth}
+              isLight={isLight}
+            />
           </div>
 
           {/* Gender and Weight Together */}
           <div className="flex items-center justify-between gap-2">
-            {/* Gender Select Input - Enhanced Styling */}
+            {/* Gender Select Input - Enhanced Styling (No specific validation added here) */}
             <div className="flex-1">
               <label
                 htmlFor="genderInput"
                 className={`block mb-2 text-sm font-medium ${labelColor}`}
               >
-                Gender
+                Gender <span className="text-red-500">*</span>
               </label>
               <div
                 className={`flex items-center p-3 space-x-3 border-2 border-transparent ${inputBg} 
@@ -324,9 +592,8 @@ const Registration = () => {
                   className={`focus:outline-none ${placeholderColor} ${inputTextColor} ${enhancedSelectBg} w-full text-base 
                   py-0 px-0 appearance-none cursor-pointer border-none rounded-lg`}
                 >
-                  <option value={1}>Male</option>
-                  <option value={2}>Female</option>
-                  <option value={0}>Prefer not to say</option>
+                  <option value={0}>Male</option>
+                  <option value={1}>Female</option>
                 </select>
               </div>
             </div>
@@ -337,11 +604,13 @@ const Registration = () => {
                 htmlFor="weightInput"
                 className={`block mb-2 text-sm font-medium ${labelColor}`}
               >
-                Weight (kg)
+                Weight (kg) <span className="text-red-500">*</span>
               </label>
               <div
-                className={`flex items-center p-3 space-x-3 border-2 border-transparent ${inputBg} 
-              focus-within:border-2 ${settings.border_green} rounded-xl transition duration-300`}
+                className={`flex items-center p-3 space-x-3 border-2 ${inputBg} 
+                ${getInputBorderClass(
+                  "Weight"
+                )} rounded-xl transition duration-300`}
               >
                 <FaGlassWaterDroplet className={`${iconColor}`} />
                 <input
@@ -358,36 +627,59 @@ const Registration = () => {
                   className={`focus:outline-none ${placeholderColor} ${inputTextColor} bg-transparent w-full text-base`}
                 />
               </div>
+              <ValidationError
+                message={validationErrors.Weight}
+                isLight={isLight}
+              />
             </div>
           </div>
 
-          {/* Password Input */}
+          {/* Password Input with Toggle Icon */}
           <div>
             <label
               htmlFor="passwordInput"
               className={`block mb-2 text-sm font-medium ${labelColor}`}
             >
-              Password
+              Password <span className="text-red-500">*</span>
             </label>
             <div
-              className={`flex items-center p-3 space-x-3 border-2 border-transparent ${inputBg} 
-              focus-within:border-2 ${settings.border_green} rounded-xl transition duration-300`}
+              className={`flex items-center p-3 space-x-3 border-2 ${inputBg} 
+              ${getInputBorderClass(
+                "Password"
+              )} rounded-xl transition duration-300`}
             >
               <FaLock className={`${iconColor}`} />
               <input
                 id="passwordInput"
                 name="Password"
-                type="password"
+                type={showPassword ? "text" : "password"}
                 placeholder="Create a strong password"
                 value={formData.Password}
                 onChange={handleChange}
                 required
                 className={`focus:outline-none ${placeholderColor} ${inputTextColor} bg-transparent w-full text-base`}
               />
+              {/* Password Visibility Toggle Button */}
+              <button
+                type="button"
+                onClick={togglePasswordVisibility}
+                className="p-1 -mr-2 focus:outline-none"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? (
+                  <FaEyeSlash className={`text-xl ${iconColor}`} />
+                ) : (
+                  <FaEye className={`text-xl ${iconColor}`} />
+                )}
+              </button>
             </div>
+            <ValidationError
+              message={validationErrors.Password}
+              isLight={isLight}
+            />
           </div>
 
-          {/* Sign Up Button */}
+          {/* Sign Up Button and Social Login (omitted for brevity) */}
           <button
             type="submit"
             className={`w-full p-3 rounded-xl text-lg font-bold mt-6 
@@ -397,7 +689,6 @@ const Registration = () => {
             Create Account
           </button>
 
-          {/* Separator and Social Login */}
           <div className="flex items-center space-x-2 my-4">
             <hr className={`grow border-t ${separatorBorder}`} />
             <p className={`text-sm font-medium ${descriptionColor}`}>
@@ -413,7 +704,7 @@ const Registration = () => {
             border-2 ${
               isLight
                 ? "border-gray-300 hover:border-gray-500 text-gray-700 hover:bg-gray-100"
-                : `${enhancedSelectBorder} hover:border-blue-500 ${settings.activeText} hover:bg-white/10` // Using settings colors
+                : `${enhancedSelectBorder} hover:border-blue-500 ${settings.activeText} hover:bg-white/10`
             }
             transition duration-300`}
           >
@@ -423,11 +714,11 @@ const Registration = () => {
         </form>
       </div>
 
-      {/* Login Link */}
+      {/* Login Link (omitted for brevity) */}
       <p className={`mt-6 text-sm ${descriptionColor}`}>
         Already have an account?
         <button
-          className={`ml-1 font-bold transition-colors hover:underline ${settings.accentGreen}`} // Using accentGreen
+          className={`ml-1 font-bold transition-colors hover:underline ${settings.accentGreen}`}
           onClick={() => {
             navigate("/login");
           }}

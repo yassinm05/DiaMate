@@ -17,14 +17,44 @@ const Login = () => {
   const isLight = theme === "light";
 
   // 1. State for inputs
-  const [email, setEmail] = useState("");
+  const [userName, setUserName] = useState("");
   const [password, setPassword] = useState("");
 
   // 2. Form submission handler
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Attempting sign in with:", { email, password });
-    // Add your actual sign-in logic here (e.g., API call)
+    const Payload = {
+      userName: userName,
+      password: password,
+    };
+
+    try {
+      const response = await fetch(`${settings.API_BASE_URL}/LogIn`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(Payload),
+      });
+
+      if (response.ok) {
+        const result = await response.json();
+        console.log("Login Successful:", result);
+        navigate("/app");
+      } else {
+        // Failure: Handle specific error responses
+        const errorData = await response.json();
+        console.error(
+          "Login Failed:",
+          errorData.message || response.statusText
+        );
+        alert(`Login failed: ${errorData.message || "Invalid credentials"}`);
+      }
+    } catch (error) {
+      // Catch network errors (e.g., server unreachable)
+      console.error("Network Error during login:", error);
+      alert("A network error occurred. Please try again.");
+    }
   };
 
   const handleGoogleSignIn = () => {
@@ -92,13 +122,13 @@ const Login = () => {
         }`}
       >
         <form className={`flex flex-col space-y-5`} onSubmit={handleSubmit}>
-          {/* Email Input Group */}
+          {/* userName Input Group */}
           <div>
             <label
-              htmlFor="emailInput"
+              htmlFor="userNameInput"
               className={`block mb-2 text-sm font-medium ${labelColor}`}
             >
-              Email address
+              User Name
             </label>
             <div
               className={`flex items-center p-3 space-x-3 border-2 border-transparent ${inputBg} 
@@ -106,11 +136,11 @@ const Login = () => {
             >
               <FaMailBulk className={`${iconColor}`} />
               <input
-                id="emailInput"
-                type="email"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                id="userNameInput"
+                type="string"
+                placeholder="Enter your User Name"
+                value={userName}
+                onChange={(e) => setUserName(e.target.value)}
                 required
                 className={`focus:outline-none ${placeholderColor} ${inputTextColor} bg-transparent w-full text-base`}
               />

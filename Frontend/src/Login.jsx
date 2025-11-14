@@ -5,65 +5,72 @@ import {
   FaGoogle,
   FaRegSun,
   FaRegMoon,
-} from "react-icons/fa"; // Added theme icons
+  FaEye, // For showing password
+  FaEyeSlash, // For hiding password
+} from "react-icons/fa";
 import { FaGlassWaterDroplet } from "react-icons/fa6";
-import settings from "./settings";
+import settings from "./settings"; // <--- Correctly imported settings
 import { useNavigate } from "react-router-dom";
 
 const Login = () => {
   const navigate = useNavigate();
-  // New: Theme state, defaulting to 'dark'
   const [theme, setTheme] = useState("dark");
   const isLight = theme === "light";
 
-  // 1. State for inputs
+  // State for inputs
   const [userName, setUserName] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
-  // 2. Form submission handler
+  // Toggle handlers
+  const toggleTheme = () => {
+    setTheme(isLight ? "dark" : "light");
+  };
+  const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     const Payload = {
       userName: userName,
       password: password,
     };
-
+    const options = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(Payload),
+    };
     try {
-      const response = await fetch(`${settings.API_BASE_URL}/LogIn`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(Payload),
-      });
+      const response = await fetch(`${settings.API_BASE_URL}/LogIn`, options);
 
       if (response.ok) {
         const result = await response.json();
         console.log("Login Successful:", result);
         navigate("/app");
       } else {
-        // Failure: Handle specific error responses
-        const errorData = await response.json();
-        console.error(
-          "Login Failed:",
-          errorData.message || response.statusText
-        );
-        alert(`Login failed: ${errorData.message || "Invalid credentials"}`);
+        let errorMessage = `Login failed with status: ${response.status}`;
+        try {
+          // Attempt to parse JSON error message from the body
+          const errorData = await response.json();
+          errorMessage = errorData.message || errorMessage;
+        } catch (jsonError) {
+          // Fallback for non-JSON or empty error body
+          errorMessage = `Login failed. Server returned an unhandled error: ${response.statusText}`;
+        }
+
+        console.error("Login Failed:", errorMessage);
       }
     } catch (error) {
-      // Catch network errors (e.g., server unreachable)
       console.error("Network Error during login:", error);
-      alert("A network error occurred. Please try again.");
     }
   };
 
   const handleGoogleSignIn = () => {
     console.log("Navigating to Google Sign-In...");
     // Add your Google Sign-In logic here
-  };
-
-  const toggleTheme = () => {
-    setTheme(isLight ? "dark" : "light");
   };
 
   // Conditional Classes based on theme
@@ -147,7 +154,7 @@ const Login = () => {
             </div>
           </div>
 
-          {/* Password Input Group */}
+          {/* Password Input Group with Toggle */}
           <div>
             <div className="flex justify-between items-center mb-2">
               <label
@@ -170,13 +177,25 @@ const Login = () => {
               <FaLock className={`${iconColor}`} />
               <input
                 id="passwordInput"
-                type="password"
+                type={showPassword ? "text" : "password"} // Dynamic type
                 placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 className={`focus:outline-none ${placeholderColor} ${inputTextColor} bg-transparent w-full text-base`}
               />
+              <button
+                type="button"
+                onClick={togglePasswordVisibility}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="p-1 -mr-2 text-xl hover:opacity-75 transition-opacity"
+              >
+                {showPassword ? (
+                  <FaEyeSlash className={`${iconColor}`} />
+                ) : (
+                  <FaEye className={`${iconColor}`} />
+                )}
+              </button>
             </div>
           </div>
 

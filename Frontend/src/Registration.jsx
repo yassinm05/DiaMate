@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 // there are useRef
 import {
   FaUser,
@@ -30,7 +30,7 @@ const Registration = () => {
   const isLight = theme === "light";
   const [showPassword, setShowPassword] = useState(false);
   const [validationErrors, setValidationErrors] = useState({});
-  const [profileImageFile, setProfileImageFile] = useState(null);
+  const [profileImageBase64, setProfileImageBase64] = useState("");
   const [imagePreview, setImagePreview] = useState(null);
   const [formData, setFormData] = useState({
     UserName: "",
@@ -49,23 +49,13 @@ const Registration = () => {
     Notes: "",
   });
 
-  useEffect(() => {
-    return () => {
-      if (imagePreview) {
-        URL.revokeObjectURL(imagePreview);
-      }
-    };
-  }, [imagePreview]);
-
   const validateField = (name, value) => {
     let error = "";
-
-    // Regular Expressions for Validation
     const passwordRegex =
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const phoneRegex = /^\d{11}$/;
-    const nameRegex = /^[A-Za-z\s]{2,}$/; // At least 2 letters, spaces allowed
+    const nameRegex = /^[A-Za-z\s]{2,}$/;
 
     switch (name) {
       case "FirstName":
@@ -121,8 +111,6 @@ const Registration = () => {
 
   const validateForm = () => {
     let isValid = true;
-
-    // Check all required fields (and those with specific rules)
     const requiredFields = [
       "FirstName",
       "SecondName",
@@ -135,12 +123,10 @@ const Registration = () => {
     ];
 
     for (const name of requiredFields) {
-      // Run validation for each field and update the overall validity
       if (!validateField(name, formData[name])) {
         isValid = false;
       }
     }
-
     return isValid;
   };
 
@@ -155,19 +141,17 @@ const Registration = () => {
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
-
     if (file && file.type.startsWith("image/")) {
-      setProfileImageFile(file);
-      if (imagePreview) {
-        URL.revokeObjectURL(imagePreview);
-      }
-      setImagePreview(URL.createObjectURL(file));
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImagePreview(reader.result);
+        const base64Data = reader.result.split(",")[1];
+        setProfileImageBase64(base64Data);
+      };
+      reader.readAsDataURL(file);
     } else {
-      setProfileImageFile(null);
+      setProfileImageBase64("");
       setImagePreview(null);
-      if (imagePreview) {
-        URL.revokeObjectURL(imagePreview);
-      }
     }
   };
 
@@ -176,47 +160,44 @@ const Registration = () => {
 
     if (!validateForm()) {
       alert("Please fix the validation errors before submitting.");
-      return; // Stop submission if validation fails
+      return;
     }
 
-    const formDataForApi = new FormData();
-
-    formDataForApi.append("userName", formData.UserName);
-    formDataForApi.append("password", formData.Password);
-    formDataForApi.append("firstName", formData.FirstName);
-    formDataForApi.append("secondName", formData.SecondName);
-    formDataForApi.append("thirdName", formData.ThirdName);
-    formDataForApi.append("lastName", formData.LastName);
-    formDataForApi.append(
-      "dateOfBirth",
-      new Date(formData.DateOfBirth).toISOString()
-    );
-    formDataForApi.append("gender", formData.Gender);
-    formDataForApi.append("address", formData.Address);
-    formDataForApi.append("phone", formData.Phone);
-    formDataForApi.append("homePhone", formData.HomePhone);
-    formDataForApi.append("email", formData.Email);
-    formDataForApi.append("weight", formData.Weight);
-    formDataForApi.append("notes", formData.Notes);
-
-    if (profileImageFile) {
-      formDataForApi.append("profileImage", profileImageFile);
-    }
+    const apiPayload = {
+      userName: formData.UserName,
+      password: formData.Password,
+      firstName: formData.FirstName,
+      secondName: formData.SecondName,
+      thirdName: formData.ThirdName || null,
+      lastName: formData.LastName || null,
+      dateOfBirth: new Date(formData.DateOfBirth).toISOString(),
+      gender: formData.Gender,
+      address: formData.Address,
+      phone: formData.Phone,
+      homePhone: formData.HomePhone || null,
+      email: formData.Email,
+      weight: formData.Weight,
+      notes: formData.Notes || null,
+      profileImage: profileImageBase64 || null,
+    };
 
     const registrationEndpoint = `${settings.API_BASE_URL}/RegisterNewUser`;
 
     try {
-      console.log(formDataForApi);
+      console.log("Sending JSON payload:", apiPayload);
+
       const response = await fetch(registrationEndpoint, {
         method: "POST",
-        body: formDataForApi,
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(apiPayload),
       });
 
       const result = await response.json();
 
       if (response.ok) {
         const authToken = result.token;
-
         if (authToken) {
           localStorage.setItem("userToken", authToken);
           navigate("/app");
@@ -244,7 +225,7 @@ const Registration = () => {
     setShowPassword((prevShow) => !prevShow);
   };
 
-  // Conditional Classes based on theme
+  // Conditional Classes
   const mainBg = isLight ? "bg-gray-50" : settings.darkMode;
   const boxBg = isLight ? "bg-white" : settings.cardBg;
   const titleColor = isLight ? "text-gray-900" : settings.activeText;
@@ -262,13 +243,11 @@ const Registration = () => {
     ? "border-gray-300"
     : settings.cardBorder;
 
-  // Function to determine border color based on validation state
   const getInputBorderClass = (fieldName) => {
     const error = validationErrors[fieldName];
     if (error) {
       return "border-red-500 focus-within:border-red-500";
     }
-    // Default focus/hover style
     return `border-transparent focus-within:border-2 ${settings.border_green}`;
   };
 
@@ -276,7 +255,7 @@ const Registration = () => {
     <div
       className={`relative flex flex-col items-center justify-center min-h-screen w-screen p-4 ${mainBg}`}
     >
-      {/* ... Theme Toggle Button ... */}
+      {/* ... (Theme Toggle Button) ... */}
       <button
         onClick={toggleTheme}
         className={`absolute top-4 right-4 p-3 rounded-full transition-colors 
@@ -294,6 +273,7 @@ const Registration = () => {
         )}
       </button>
 
+      {/* ... (Header: Diamate) ... */}
       <div className="flex items-center space-x-3 mb-2">
         <FaGlassWaterDroplet className={`text-3xl ${settings.accentGreen}`} />
         <h1 className={`text-4xl font-extrabold tracking-wider ${titleColor}`}>
@@ -305,7 +285,7 @@ const Registration = () => {
         Join the community! Create your new account.
       </p>
 
-      {/* --- Registration Form Box --- */}
+      {/* ... (Form Box) ... */}
       <div
         className={`box p-6 sm:p-8 rounded-2xl shadow-2xl w-full max-w-sm md:max-w-md 
         ${boxBg} transition-all duration-500 hover:shadow-lg hover:shadow-green-500/30 ${
@@ -313,7 +293,7 @@ const Registration = () => {
         }`}
       >
         <form className={`flex flex-col space-y-5`} onSubmit={handleSubmit}>
-          {/* --- Profile Image Upload UI --- */}
+          {/* ... (Profile Image Upload) ... */}
           <div className="flex flex-col items-center mb-4">
             <label
               htmlFor="profileImageInput"
@@ -327,12 +307,11 @@ const Registration = () => {
                 <img
                   src={imagePreview}
                   alt="Profile Preview"
-                  className="w-full h-full object-cover" // Ensures image fills the circle
+                  className="w-full h-full object-cover"
                 />
               ) : (
                 <FaUser className={`text-5xl ${iconColor}`} />
               )}
-              {/* Hover Overlay */}
               <div
                 className="absolute inset-0 bg-black/50 flex items-center 
                              justify-center opacity-0 group-hover:opacity-100 
@@ -343,21 +322,19 @@ const Registration = () => {
             </label>
             <input
               id="profileImageInput"
-              name="profileImage" // Name attribute is good practice
+              name="profileImage"
               type="file"
-              accept="image/png, image/jpeg, image/jpg" // Accept common image types
+              accept="image/png, image/jpeg, image/jpg"
               onChange={handleImageChange}
-              className="hidden" // Visually hidden, controlled by the label
+              className="hidden"
             />
             <p className={`mt-2 text-sm ${labelColor}`}>
               Add a profile picture (Optional)
             </p>
           </div>
-          {/* --- END: Profile Image Upload UI --- */}
 
-          {/* First Name and Second Name - Required */}
+          {/* ... (First Name & Second Name) ... */}
           <div className="flex justify-between gap-4">
-            {/* First Name Input */}
             <div className="flex-1">
               <label
                 htmlFor="firstNameInput"
@@ -388,8 +365,6 @@ const Registration = () => {
                 isLight={isLight}
               />
             </div>
-
-            {/* Second Name Input */}
             <div className="flex-1">
               <label
                 htmlFor="secondNameInput"
@@ -422,9 +397,8 @@ const Registration = () => {
             </div>
           </div>
 
-          {/* Third Name and Last Name - Optional (No new validation, but kept for structure) */}
+          {/* ... (Third Name & Last Name) ... */}
           <div className="flex justify-between gap-4">
-            {/* Third Name Input */}
             <div className="flex-1">
               <label
                 htmlFor="thirdNameInput"
@@ -447,10 +421,7 @@ const Registration = () => {
                   className={`focus:outline-none ${placeholderColor} ${inputTextColor} bg-transparent w-full text-base`}
                 />
               </div>
-              {/* No validation error for optional field */}
             </div>
-
-            {/* Last Name Input */}
             <div className="flex-1">
               <label
                 htmlFor="lastNameInput"
@@ -473,11 +444,10 @@ const Registration = () => {
                   className={`focus:outline-none ${placeholderColor} ${inputTextColor} bg-transparent w-full text-base`}
                 />
               </div>
-              {/* No validation error for optional field */}
             </div>
           </div>
 
-          {/* User Name Input */}
+          {/* ... (User Name) ... */}
           <div>
             <label
               htmlFor="userNameInput"
@@ -509,7 +479,7 @@ const Registration = () => {
             />
           </div>
 
-          {/* Email Input */}
+          {/* ... (Email) ... */}
           <div>
             <label
               htmlFor="emailInput"
@@ -541,7 +511,7 @@ const Registration = () => {
             />
           </div>
 
-          {/* Phone Input */}
+          {/* ... (Phone) ... */}
           <div>
             <label
               htmlFor="phoneInput"
@@ -574,7 +544,7 @@ const Registration = () => {
             />
           </div>
 
-          {/* Date of Birth Input - Enhanced Styling */}
+          {/* ... (Date of Birth) ... */}
           <div>
             <label
               htmlFor="dobInput"
@@ -606,9 +576,8 @@ const Registration = () => {
             />
           </div>
 
-          {/* Gender and Weight Together */}
+          {/* ... (Gender & Weight) ... */}
           <div className="flex items-center justify-between gap-2">
-            {/* Gender Select Input - Enhanced Styling (No specific validation added here) */}
             <div className="flex-1">
               <label
                 htmlFor="genderInput"
@@ -635,8 +604,6 @@ const Registration = () => {
                 </select>
               </div>
             </div>
-
-            {/* Weight Input - Enhanced Styling */}
             <div>
               <label
                 htmlFor="weightInput"
@@ -672,7 +639,7 @@ const Registration = () => {
             </div>
           </div>
 
-          {/* Password Input with Toggle Icon */}
+          {/* ... (Password) ... */}
           <div>
             <label
               htmlFor="passwordInput"
@@ -697,7 +664,6 @@ const Registration = () => {
                 required
                 className={`focus:outline-none ${placeholderColor} ${inputTextColor} bg-transparent w-full text-base`}
               />
-              {/* Password Visibility Toggle Button */}
               <button
                 type="button"
                 onClick={togglePasswordVisibility}
@@ -717,7 +683,7 @@ const Registration = () => {
             />
           </div>
 
-          {/* Sign Up Button and Social Login */}
+          {/* ... (Submit Button) ... */}
           <button
             type="submit"
             className={`w-full p-3 rounded-xl text-lg font-bold mt-6 
@@ -727,6 +693,7 @@ const Registration = () => {
             Create Account
           </button>
 
+          {/* ... (Separator) ... */}
           <div className="flex items-center space-x-2 my-4">
             <hr className={`grow border-t ${separatorBorder}`} />
             <p className={`text-sm font-medium ${descriptionColor}`}>
@@ -735,6 +702,7 @@ const Registration = () => {
             <hr className={`grow border-t ${separatorBorder}`} />
           </div>
 
+          {/* ... (Google Sign Up Button) ... */}
           <button
             type="button"
             onClick={handleGoogleSignIn}
@@ -752,7 +720,7 @@ const Registration = () => {
         </form>
       </div>
 
-      {/* Login Link */}
+      {/* ... (Login Link) ... */}
       <p className={`mt-6 text-sm ${descriptionColor}`}>
         Already have an account?
         <button

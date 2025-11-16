@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+// there are useRef
 import {
   FaUser,
   FaMailBulk,
@@ -11,15 +12,14 @@ import {
   FaVenusMars,
   FaEye,
   FaEyeSlash,
+  FaCamera,
 } from "react-icons/fa";
 import { FaGlassWaterDroplet } from "react-icons/fa6";
 import settings from "./settings";
 import { useNavigate } from "react-router-dom";
 
-// Component to display specific validation errors
 const ValidationError = ({ message, isLight }) => {
   if (!message) return null;
-  // Class to make the error message stand out
   const textColor = isLight ? "text-red-600" : "text-red-400";
   return <p className={`text-xs mt-1 font-medium ${textColor}`}>{message}</p>;
 };
@@ -28,12 +28,10 @@ const Registration = () => {
   const navigate = useNavigate();
   const [theme, setTheme] = useState("dark");
   const isLight = theme === "light";
-
   const [showPassword, setShowPassword] = useState(false);
-
-  // New State for Validation Errors
   const [validationErrors, setValidationErrors] = useState({});
-
+  const [profileImageFile, setProfileImageFile] = useState(null);
+  const [imagePreview, setImagePreview] = useState(null);
   const [formData, setFormData] = useState({
     UserName: "",
     Password: "",
@@ -51,7 +49,14 @@ const Registration = () => {
     Notes: "",
   });
 
-  // --- Validation Logic ---
+  useEffect(() => {
+    return () => {
+      if (imagePreview) {
+        URL.revokeObjectURL(imagePreview);
+      }
+    };
+  }, [imagePreview]);
+
   const validateField = (name, value) => {
     let error = "";
 
@@ -94,15 +99,12 @@ const Registration = () => {
         }
         break;
       case "DateOfBirth":
-        const today = new Date();
-        const dob = new Date(value);
-        if (dob >= today) {
+        if (new Date(value) >= new Date()) {
           error = "Date of Birth cannot be today or a future date.";
         }
         break;
       case "Weight":
-        const weightValue = Number(value);
-        if (weightValue < 30 || weightValue > 300) {
+        if (value < 30 || value > 300) {
           error = "Weight must be between 30 kg and 300 kg.";
         }
         break;
@@ -114,7 +116,7 @@ const Registration = () => {
       ...prevErrors,
       [name]: error,
     }));
-    return error === ""; // Return true if valid
+    return error === "";
   };
 
   const validateForm = () => {
@@ -142,78 +144,72 @@ const Registration = () => {
     return isValid;
   };
 
-  // --- Handlers ---
-
   const handleChange = (e) => {
     const { name, value } = e.target;
     const finalValue =
       name === "Weight" || name === "Gender" ? Number(value) : value;
 
     setFormData({ ...formData, [name]: finalValue });
-
-    // Validate the field immediately on change to provide real-time feedback
     validateField(name, finalValue);
+  };
+
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+
+    if (file && file.type.startsWith("image/")) {
+      setProfileImageFile(file);
+      if (imagePreview) {
+        URL.revokeObjectURL(imagePreview);
+      }
+      setImagePreview(URL.createObjectURL(file));
+    } else {
+      setProfileImageFile(null);
+      setImagePreview(null);
+      if (imagePreview) {
+        URL.revokeObjectURL(imagePreview);
+      }
+    }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // 1. Run full form validation
     if (!validateForm()) {
       alert("Please fix the validation errors before submitting.");
       return; // Stop submission if validation fails
     }
 
-    // Prepare the DateOfBirth field for the API (ISO 8601 / date-time format)
-    // The input provides YYYY-MM-DD. We convert it to ISO 8601 string.
-    const dateOfBirthISO = new Date(formData.DateOfBirth).toISOString();
+    const formDataForApi = new FormData();
 
-    const {
-      UserName,
-      Password,
-      FirstName,
-      SecondName,
-      ThirdName,
-      LastName,
-      DateOfBirth, // Exclude original, use formatted one
-      Gender,
-      Address,
-      Phone,
-      HomePhone,
-      Email,
-      Weight,
-      Notes,
-    } = formData;
+    formDataForApi.append("userName", formData.UserName);
+    formDataForApi.append("password", formData.Password);
+    formDataForApi.append("firstName", formData.FirstName);
+    formDataForApi.append("secondName", formData.SecondName);
+    formDataForApi.append("thirdName", formData.ThirdName);
+    formDataForApi.append("lastName", formData.LastName);
+    formDataForApi.append(
+      "dateOfBirth",
+      new Date(formData.DateOfBirth).toISOString()
+    );
+    formDataForApi.append("gender", formData.Gender);
+    formDataForApi.append("address", formData.Address);
+    formDataForApi.append("phone", formData.Phone);
+    formDataForApi.append("homePhone", formData.HomePhone);
+    formDataForApi.append("email", formData.Email);
+    formDataForApi.append("weight", formData.Weight);
+    formDataForApi.append("notes", formData.Notes);
 
-    // Construct the payload with required camelCase keys and formatted DateOfBirth
-    const payload = {
-      userName: UserName,
-      password: Password,
-      firstName: FirstName.trim(),
-      secondName: SecondName.trim(),
-      thirdName: ThirdName.trim(),
-      lastName: LastName.trim(),
-      dateOfBirth: dateOfBirthISO,
-      gender: Gender,
-      address: Address,
-      phone: Phone,
-      homePhone: HomePhone,
-      email: Email,
-      weight: Weight,
-      notes: Notes,
-      // profileImage is nullable and safely omitted as it's not collected in the form
-    };
+    if (profileImageFile) {
+      formDataForApi.append("profileImage", profileImageFile);
+    }
 
     const registrationEndpoint = `${settings.API_BASE_URL}/RegisterNewUser`;
 
     try {
-      // API call remains the same
+      console.log(formDataForApi);
       const response = await fetch(registrationEndpoint, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
+        body: formDataForApi,
       });
 
       const result = await response.json();
@@ -280,7 +276,7 @@ const Registration = () => {
     <div
       className={`relative flex flex-col items-center justify-center min-h-screen w-screen p-4 ${mainBg}`}
     >
-      {/* ... Theme Toggle Button and Title/Description (omitted for brevity) ... */}
+      {/* ... Theme Toggle Button ... */}
       <button
         onClick={toggleTheme}
         className={`absolute top-4 right-4 p-3 rounded-full transition-colors 
@@ -317,6 +313,48 @@ const Registration = () => {
         }`}
       >
         <form className={`flex flex-col space-y-5`} onSubmit={handleSubmit}>
+          {/* --- Profile Image Upload UI --- */}
+          <div className="flex flex-col items-center mb-4">
+            <label
+              htmlFor="profileImageInput"
+              className={`relative w-28 h-28 rounded-full cursor-pointer 
+                          border-2 ${getInputBorderClass("profileImage")}
+                          ${inputBg} 
+                          flex items-center justify-center overflow-hidden
+                          group transition-all`}
+            >
+              {imagePreview ? (
+                <img
+                  src={imagePreview}
+                  alt="Profile Preview"
+                  className="w-full h-full object-cover" // Ensures image fills the circle
+                />
+              ) : (
+                <FaUser className={`text-5xl ${iconColor}`} />
+              )}
+              {/* Hover Overlay */}
+              <div
+                className="absolute inset-0 bg-black/50 flex items-center 
+                             justify-center opacity-0 group-hover:opacity-100 
+                             transition-opacity"
+              >
+                <FaCamera className="text-white text-3xl" />
+              </div>
+            </label>
+            <input
+              id="profileImageInput"
+              name="profileImage" // Name attribute is good practice
+              type="file"
+              accept="image/png, image/jpeg, image/jpg" // Accept common image types
+              onChange={handleImageChange}
+              className="hidden" // Visually hidden, controlled by the label
+            />
+            <p className={`mt-2 text-sm ${labelColor}`}>
+              Add a profile picture (Optional)
+            </p>
+          </div>
+          {/* --- END: Profile Image Upload UI --- */}
+
           {/* First Name and Second Name - Required */}
           <div className="flex justify-between gap-4">
             {/* First Name Input */}
@@ -610,7 +648,7 @@ const Registration = () => {
                 className={`flex items-center p-3 space-x-3 border-2 ${inputBg} 
                 ${getInputBorderClass(
                   "Weight"
-                )} rounded-xl transition duration-300`}
+                )} rounded-xl transition duration-3D`}
               >
                 <FaGlassWaterDroplet className={`${iconColor}`} />
                 <input
@@ -679,7 +717,7 @@ const Registration = () => {
             />
           </div>
 
-          {/* Sign Up Button and Social Login (omitted for brevity) */}
+          {/* Sign Up Button and Social Login */}
           <button
             type="submit"
             className={`w-full p-3 rounded-xl text-lg font-bold mt-6 
@@ -714,7 +752,7 @@ const Registration = () => {
         </form>
       </div>
 
-      {/* Login Link (omitted for brevity) */}
+      {/* Login Link */}
       <p className={`mt-6 text-sm ${descriptionColor}`}>
         Already have an account?
         <button

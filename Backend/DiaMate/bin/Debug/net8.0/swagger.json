@@ -1,0 +1,433 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "DiaMate, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "version": "1.0"
+  },
+  "paths": {
+    "/api/Account/RegisterNewUser": {
+      "post": {
+        "tags": [
+          "Account"
+        ],
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "schema": {
+              "$ref": "#/definitions/dtoNewUser"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Account/LogIn": {
+      "post": {
+        "tags": [
+          "Account"
+        ],
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "schema": {
+              "$ref": "#/definitions/dtoLogin"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Account/ChangePassword": {
+      "patch": {
+        "tags": [
+          "Account"
+        ],
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "schema": {
+              "$ref": "#/definitions/dtoChangePassword"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Account": {
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Patients/GetPatient/{id}": {
+      "get": {
+        "tags": [
+          "Patients"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Patients/UpdatePatient/{id}": {
+      "put": {
+        "tags": [
+          "Patients"
+        ],
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "schema": {
+              "$ref": "#/definitions/dtoPatient"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/People": {
+      "put": {
+        "tags": [
+          "People"
+        ],
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "schema": {
+              "$ref": "#/definitions/dtoPerson"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "dtoChangePassword": {
+      "required": [
+        "currentPassword",
+        "newPassword"
+      ],
+      "type": "object",
+      "properties": {
+        "currentPassword": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "newPassword": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "dtoLogin": {
+      "required": [
+        "password",
+        "userName"
+      ],
+      "type": "object",
+      "properties": {
+        "userName": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "password": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "dtoNewUser": {
+      "required": [
+        "dateOfBirth",
+        "email",
+        "firstName",
+        "gender",
+        "password",
+        "phone",
+        "secondName",
+        "userName",
+        "weight"
+      ],
+      "type": "object",
+      "properties": {
+        "userName": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "password": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "firstName": {
+          "maxLength": 50,
+          "minLength": 1,
+          "type": "string"
+        },
+        "secondName": {
+          "maxLength": 50,
+          "minLength": 1,
+          "type": "string"
+        },
+        "thirdName": {
+          "maxLength": 50,
+          "type": "string"
+        },
+        "lastName": {
+          "maxLength": 50,
+          "type": "string"
+        },
+        "dateOfBirth": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "gender": {
+          "format": "int32",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "address": {
+          "type": "string"
+        },
+        "phone": {
+          "maxLength": 11,
+          "minLength": 1,
+          "type": "string"
+        },
+        "homePhone": {
+          "maxLength": 11,
+          "type": "string"
+        },
+        "email": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "profileImage": {
+          "format": "byte",
+          "type": "string"
+        },
+        "weight": {
+          "format": "double",
+          "type": "number"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "dtoPatient": {
+      "required": [
+        "dateOfBirth",
+        "email",
+        "firstName",
+        "gender",
+        "phone",
+        "secondName",
+        "weight"
+      ],
+      "type": "object",
+      "properties": {
+        "weight": {
+          "format": "double",
+          "type": "number"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "firstName": {
+          "maxLength": 50,
+          "minLength": 1,
+          "type": "string"
+        },
+        "secondName": {
+          "maxLength": 50,
+          "minLength": 1,
+          "type": "string"
+        },
+        "thirdName": {
+          "maxLength": 50,
+          "type": "string"
+        },
+        "lastName": {
+          "maxLength": 50,
+          "type": "string"
+        },
+        "dateOfBirth": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "gender": {
+          "format": "int32",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "address": {
+          "type": "string"
+        },
+        "phone": {
+          "maxLength": 11,
+          "minLength": 1,
+          "type": "string"
+        },
+        "homePhone": {
+          "maxLength": 11,
+          "type": "string"
+        },
+        "email": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "profileImage": {
+          "format": "byte",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "dtoPerson": {
+      "required": [
+        "dateOfBirth",
+        "email",
+        "firstName",
+        "gender",
+        "phone",
+        "secondName"
+      ],
+      "type": "object",
+      "properties": {
+        "personID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "firstName": {
+          "maxLength": 50,
+          "minLength": 1,
+          "type": "string"
+        },
+        "secondName": {
+          "maxLength": 50,
+          "minLength": 1,
+          "type": "string"
+        },
+        "thirdName": {
+          "maxLength": 50,
+          "type": "string"
+        },
+        "lastName": {
+          "maxLength": 50,
+          "type": "string"
+        },
+        "dateOfBirth": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "gender": {
+          "format": "int32",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "address": {
+          "type": "string"
+        },
+        "phone": {
+          "maxLength": 11,
+          "minLength": 1,
+          "type": "string"
+        },
+        "homePhone": {
+          "maxLength": 11,
+          "type": "string"
+        },
+        "email": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "profileImage": {
+          "format": "byte",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

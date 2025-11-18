@@ -346,7 +346,7 @@ const Settings = () => {
         <div className="p-8">
           <div className="max-w-5xl mx-auto mb-20">
             {/* Header & Actions */}
-            <div className="flex flex-col-reverse md:flex-row justify-between items-start md:items-center mb-8 border-b border-white/10 pb-6 gap-4">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 border-b border-white/10 pb-6 gap-4">
               <div>
                 <h1 className="text-white text-4xl font-black leading-tight tracking-[-0.033em] mb-2">
                   Profile Settings

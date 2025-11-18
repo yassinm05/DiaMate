@@ -1,6 +1,4 @@
-import React, { useState } from "react";
-// Assuming you are using react-router-dom for routing
-// If not, you can get the current path using window.location.pathname directly
+import React, { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import {
   Home,
@@ -10,14 +8,13 @@ import {
   Bell,
   Settings,
   Diamond,
-  Menu, // Import Menu for burger icon
-  X, // Import X for close icon
+  Menu,
+  X,
+  User,
 } from "lucide-react";
 
-// Import the settings file to use theme colors
 import settings from "../settings.js";
 
-// Destructure the necessary color utility classes for easier use
 const {
   sidebarBg,
   borderDark,
@@ -29,41 +26,39 @@ const {
   emailText,
 } = settings;
 
-// Define the main navigation items with their actual routes
 const navItems = [
   {
     name: "Home",
     icon: Home,
-    href: "/app", // Matches localhost/app
+    href: "/app",
   },
   {
     name: "Food Log",
     icon: Utensils,
-    href: "/food", // Matches localhost/food
+    href: "/food",
   },
   {
     name: "Activity",
     icon: Activity,
-    href: "/activity", // Matches localhost/activity
+    href: "/activity",
   },
   {
     name: "Reports",
     icon: BarChart,
-    href: "/reports", // Matches localhost/reports
+    href: "/reports",
   },
 ];
 
-// Define the footer/utility items with their actual routes
 const utilityItems = [
   {
     name: "Notifications",
     icon: Bell,
-    href: "/notifications", // Matches localhost/notifications
+    href: "/notifications",
   },
   {
     name: "Settings",
     icon: Settings,
-    href: "/settings", // Matches localhost/settings
+    href: "/settings",
   },
 ];
 
@@ -75,22 +70,78 @@ const Sidebar = () => {
   // State to manage the visibility of the mobile menu
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const userAvatarUrl =
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuDWro2AD5aH7c4zZ5582__ptD5cFBtKcLVnS63z-5Bx7d0zYDMPmbBaDtz6P3npjlwVLC3t308LZ7is6GTCWME831AhfjwzUEXfzreT19ZvdgdBFZ2ucfnmZsTUyj1RJ0FHinGdBhMPve0U7046dm2iygEBznhHcv2WTmiaTl9d8-Fw36F982tNtFu-zNiqqJEd_TGwceT5svwSO5YegmaWQgxhIAlUwewOcvUzP1ccKzbhSERGUbiieARzS05u_fPvQr33Dx_agqqm";
+  // State for dynamic user profile data
+  const [userProfile, setUserProfile] = useState({
+    name: "Loading...",
+    email: "loading...",
+    avatar: null,
+  });
 
-  /**
-   * Helper function to determine if a sidebar item is active.
-   */
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        const token = localStorage.getItem("DiamateToken");
+        const id = localStorage.getItem("DiamateTokenId");
+
+        if (!token || !id) {
+          setUserProfile({
+            name: "Guest User",
+            email: "Please log in",
+            avatar: null,
+          });
+          return;
+        }
+
+        const response = await fetch(
+          `${settings.API_BASE_URL}/Patients/GetPatient/${id}`,
+          {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        if (response.ok) {
+          const data = await response.json();
+
+          const fullName = `${data.firstName} ${data.secondName || ""} ${
+            data.lastName || ""
+          }`.trim();
+
+          let avatarUrl = null;
+          if (data.profileImage) {
+            avatarUrl = `data:image/jpeg;base64,${data.profileImage}`;
+          }
+
+          setUserProfile({
+            name: fullName || "Diamate User",
+            email: data.email || "No email",
+            avatar: avatarUrl,
+          });
+        }
+      } catch (error) {
+        console.error("Failed to fetch sidebar user data", error);
+      }
+    };
+
+    fetchUserData();
+
+    window.addEventListener("userProfileUpdated", fetchUserData);
+
+    return () => {
+      window.removeEventListener("userProfileUpdated", fetchUserData);
+    };
+  }, []);
+
   const isItemActive = (href) => {
-    // Special handling for the base route like "/app" to ensure it's not active on every sub-route
     if (href === "/app") {
       return currentPath === href;
     }
-    // For all other routes, check if the current path starts with the item's href
     return currentPath.startsWith(href);
   };
 
-  // Helper component for the content shared between desktop and mobile sidebar
   const SidebarContent = ({ onClose }) => (
     <div className="flex flex-col justify-between h-full">
       {/* Logo Section */}
@@ -120,8 +171,8 @@ const Sidebar = () => {
               key={item.name}
               className={`flex items-center gap-3 rounded-xl px-3 py-2 transition-colors duration-150 ${
                 isActive
-                  ? `${activeBg} ${activeText} shadow-lg` // Active state
-                  : `${inactiveText} ${hoverBg} hover:${activeText}` // Inactive state
+                  ? `${activeBg} ${activeText} shadow-lg`
+                  : `${inactiveText} ${hoverBg} hover:${activeText}`
               }`}
               href={item.href}
               onClick={onClose} // Close menu on link click (for mobile)
@@ -142,8 +193,8 @@ const Sidebar = () => {
               key={item.name}
               className={`flex items-center gap-3 rounded-xl px-3 py-2 transition-colors duration-150 ${
                 isActive
-                  ? `${activeBg} ${activeText} shadow-lg` // Active state
-                  : `${inactiveText} ${hoverBg} hover:${activeText}` // Inactive state
+                  ? `${activeBg} ${activeText} shadow-lg`
+                  : `${inactiveText} ${hoverBg} hover:${activeText}`
               }`}
               href={item.href}
               onClick={onClose} // Close menu on link click (for mobile)
@@ -154,24 +205,33 @@ const Sidebar = () => {
           );
         })}
 
-        {/* User Profile Info */}
+        {/* User Profile Info - DYNAMICALLY UPDATED */}
         <div className={`mt-4 flex gap-3 border-t ${borderDark} pt-4`}>
           <div
-            className="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0"
+            className={`bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0 flex items-center justify-center ${
+              !userProfile.avatar ? "bg-gray-700" : ""
+            }`}
             role="img"
             aria-label="User avatar image"
-            style={{ backgroundImage: `url("${userAvatarUrl}")` }}
-          ></div>
-          <div className="flex flex-col overflow-hidden">
+            style={
+              userProfile.avatar
+                ? { backgroundImage: `url("${userProfile.avatar}")` }
+                : {}
+            }
+          >
+            {/* Fallback icon if no image */}
+            {!userProfile.avatar && <User className="text-white/50 text-xl" />}
+          </div>
+          <div className="flex flex-col overflow-hidden justify-center">
             <h1
-              className={`${activeText} text-base font-medium leading-normal truncate`}
+              className={`${activeText} text-base font-medium leading-normal truncate capitalize`}
             >
-              Yousef Elaqqad
+              {userProfile.name}
             </h1>
             <p
               className={`${emailText} text-sm font-normal leading-normal truncate`}
             >
-              yousefelaqqad@gmail.com
+              {userProfile.email}
             </p>
           </div>
         </div>

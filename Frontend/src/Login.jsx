@@ -11,6 +11,7 @@ import {
 import { FaGlassWaterDroplet } from "react-icons/fa6";
 import settings from "./settings"; // <--- Correctly imported settings
 import { useNavigate } from "react-router-dom";
+import { jwtDecode } from "jwt-decode";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -44,11 +45,18 @@ const Login = () => {
       body: JSON.stringify(Payload),
     };
     try {
-      const response = await fetch(`${settings.API_BASE_URL}/LogIn`, options);
+      const response = await fetch(
+        `${settings.API_BASE_URL}/Account/LogIn`,
+        options
+      );
 
       if (response.ok) {
         const result = await response.json();
         console.log("Login Successful:", result);
+        let decoded = jwtDecode(result.token);
+        let patientId = Number(decoded.PatientId);
+        localStorage.setItem("DiamateToken", result.token);
+        localStorage.setItem("DiamateTokenId", patientId);
         navigate("/app");
       } else {
         let errorMessage = `Login failed with status: ${response.status}`;
@@ -58,7 +66,7 @@ const Login = () => {
           errorMessage = errorData.message || errorMessage;
         } catch (jsonError) {
           // Fallback for non-JSON or empty error body
-          errorMessage = `Login failed. Server returned an unhandled error: ${response.statusText}`;
+          errorMessage = `Login failed. Server returned an unhandled error: ${response.statusText} and json is ${jsonError}`;
         }
 
         console.error("Login Failed:", errorMessage);

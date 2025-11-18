@@ -172,7 +172,7 @@ const Registration = () => {
       lastName: formData.LastName || null,
       dateOfBirth: new Date(formData.DateOfBirth).toISOString(),
       gender: formData.Gender,
-      address: formData.Address,
+      address: formData.Address || null,
       phone: formData.Phone,
       homePhone: formData.HomePhone || null,
       email: formData.Email,
@@ -181,11 +181,9 @@ const Registration = () => {
       profileImage: profileImageBase64 || null,
     };
 
-    const registrationEndpoint = `${settings.API_BASE_URL}/RegisterNewUser`;
+    const registrationEndpoint = `${settings.API_BASE_URL}/Account/RegisterNewUser`;
 
     try {
-      console.log("Sending JSON payload:", apiPayload);
-
       const response = await fetch(registrationEndpoint, {
         method: "POST",
         headers: {
@@ -194,18 +192,10 @@ const Registration = () => {
         body: JSON.stringify(apiPayload),
       });
 
-      const result = await response.json();
-
       if (response.ok) {
-        const authToken = result.token;
-        if (authToken) {
-          localStorage.setItem("userToken", authToken);
-          navigate("/app");
-        } else {
-          navigate("/login");
-        }
+        navigate("/login");
       } else {
-        alert(`Registration failed: ${result.message || response.statusText}`);
+        alert(`Registration failed: ${response.statusText}`);
       }
     } catch (error) {
       console.error("Registration Network Error:", error);
@@ -353,7 +343,6 @@ const Registration = () => {
                   id="firstNameInput"
                   name="FirstName"
                   type="text"
-                  placeholder="Mohamed"
                   value={formData.FirstName}
                   onChange={handleChange}
                   required
@@ -383,7 +372,6 @@ const Registration = () => {
                   id="secondNameInput"
                   name="SecondName"
                   type="text"
-                  placeholder="Adel"
                   value={formData.SecondName}
                   onChange={handleChange}
                   required
@@ -415,7 +403,6 @@ const Registration = () => {
                   id="thirdNameInput"
                   name="ThirdName"
                   type="text"
-                  placeholder="Hassan"
                   value={formData.ThirdName}
                   onChange={handleChange}
                   className={`focus:outline-none ${placeholderColor} ${inputTextColor} bg-transparent w-full text-base`}
@@ -438,7 +425,7 @@ const Registration = () => {
                   id="lastNameInput"
                   name="LastName"
                   type="text"
-                  placeholder="Ahmed"
+                  placeholder=""
                   value={formData.LastName}
                   onChange={handleChange}
                   className={`focus:outline-none ${placeholderColor} ${inputTextColor} bg-transparent w-full text-base`}
@@ -498,7 +485,7 @@ const Registration = () => {
                 id="emailInput"
                 name="Email"
                 type="email"
-                placeholder="example@email.com"
+                placeholder="example@gamil.com"
                 value={formData.Email}
                 onChange={handleChange}
                 required

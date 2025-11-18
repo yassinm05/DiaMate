@@ -1,6 +1,6 @@
 const settings = {
   API_BASE_URL:
-    "https://diamate-edh9dcadbffdfack.francecentral-01.azurewebsites.net/api/Account",
+    "https://diamate-edh9dcadbffdfack.francecentral-01.azurewebsites.net/api/",
   // Utility Classes
   logo: "./src/assets/logo.png",
   intro: "./src/assets/intro.png",

@@ -1,9 +1,42 @@
 // src/components/GlucoseCards.jsx
-import React from "react";
-import settings from "../settings"; // Assuming settings.js is one level up
+import React, { useState, useEffect } from "react";
+import settings from "../settings";
 import { FaArrowUp } from "react-icons/fa";
 
 const GlucoseCards = () => {
+  const [glucose, setGlucose] = useState(0);
+
+  let token = localStorage.getItem("DiamateToken");
+  let id = localStorage.getItem("DiamateTokenId");
+
+  useEffect(() => {
+    const fetchGlucose = async () => {
+      let response = await fetch(
+        `${settings.API_BASE_URL}/BloodGlucoseReading/GetAllBloodGlucoseReadingByPatientId/${id}`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      if (response.ok) {
+        let result = await response.json();
+
+        console.log(result);
+        if (result && result["reading_value"] !== undefined) {
+          setGlucose(result["reading_value"]);
+        }
+      }
+    };
+    fetchGlucose();
+
+    const intervalId = setInterval(fetchGlucose, 10000);
+    return () => clearInterval(intervalId);
+  }, [id, token]);
+
   return (
     <div className="lg:col-span-2 flex flex-col gap-6">
       {/* Top Cards Grid */}
@@ -21,7 +54,7 @@ const GlucoseCards = () => {
             <p
               className={`${settings.activeText} tracking-light text-5xl font-bold leading-tight`}
             >
-              125
+              {glucose}
             </p>
             <span className={`${settings.emailText} text-lg font-medium`}>
               mg/dL

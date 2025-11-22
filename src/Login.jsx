@@ -5,35 +5,80 @@ import {
   FaGoogle,
   FaRegSun,
   FaRegMoon,
-} from "react-icons/fa"; // Added theme icons
+  FaEye, // For showing password
+  FaEyeSlash, // For hiding password
+} from "react-icons/fa";
 import { FaGlassWaterDroplet } from "react-icons/fa6";
-import settings from "./settings";
+import settings from "./settings"; // <--- Correctly imported settings
 import { useNavigate } from "react-router-dom";
+import { jwtDecode } from "jwt-decode";
 
 const Login = () => {
   const navigate = useNavigate();
-  // New: Theme state, defaulting to 'dark'
   const [theme, setTheme] = useState("dark");
   const isLight = theme === "light";
 
-  // 1. State for inputs
-  const [email, setEmail] = useState("");
+  // State for inputs
+  const [userName, setUserName] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
-  // 2. Form submission handler
-  const handleSubmit = (e) => {
+  // Toggle handlers
+  const toggleTheme = () => {
+    setTheme(isLight ? "dark" : "light");
+  };
+  const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword);
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Attempting sign in with:", { email, password });
-    // Add your actual sign-in logic here (e.g., API call)
+    const Payload = {
+      userName: userName,
+      password: password,
+    };
+    const options = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(Payload),
+    };
+    try {
+      const response = await fetch(
+        `${settings.API_BASE_URL}/Account/LogIn`,
+        options
+      );
+
+      if (response.ok) {
+        const result = await response.json();
+        console.log("Login Successful:", result);
+        let decoded = jwtDecode(result.token);
+        let patientId = Number(decoded.PatientId);
+        localStorage.setItem("DiamateToken", result.token);
+        localStorage.setItem("DiamateTokenId", patientId);
+        navigate("/app");
+      } else {
+        let errorMessage = `Login failed with status: ${response.status}`;
+        try {
+          // Attempt to parse JSON error message from the body
+          const errorData = await response.json();
+          errorMessage = errorData.message || errorMessage;
+        } catch (jsonError) {
+          // Fallback for non-JSON or empty error body
+          errorMessage = `Login failed. Server returned an unhandled error: ${response.statusText} and json is ${jsonError}`;
+        }
+
+        console.error("Login Failed:", errorMessage);
+      }
+    } catch (error) {
+      console.error("Network Error during login:", error);
+    }
   };
 
   const handleGoogleSignIn = () => {
     console.log("Navigating to Google Sign-In...");
     // Add your Google Sign-In logic here
-  };
-
-  const toggleTheme = () => {
-    setTheme(isLight ? "dark" : "light");
   };
 
   // Conditional Classes based on theme
@@ -92,13 +137,13 @@ const Login = () => {
         }`}
       >
         <form className={`flex flex-col space-y-5`} onSubmit={handleSubmit}>
-          {/* Email Input Group */}
+          {/* userName Input Group */}
           <div>
             <label
-              htmlFor="emailInput"
+              htmlFor="userNameInput"
               className={`block mb-2 text-sm font-medium ${labelColor}`}
             >
-              Email address
+              User Name
             </label>
             <div
               className={`flex items-center p-3 space-x-3 border-2 border-transparent ${inputBg} 
@@ -106,18 +151,18 @@ const Login = () => {
             >
               <FaMailBulk className={`${iconColor}`} />
               <input
-                id="emailInput"
-                type="email"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                id="userNameInput"
+                type="string"
+                placeholder="Enter your User Name"
+                value={userName}
+                onChange={(e) => setUserName(e.target.value)}
                 required
                 className={`focus:outline-none ${placeholderColor} ${inputTextColor} bg-transparent w-full text-base`}
               />
             </div>
           </div>
 
-          {/* Password Input Group */}
+          {/* Password Input Group with Toggle */}
           <div>
             <div className="flex justify-between items-center mb-2">
               <label
@@ -140,13 +185,25 @@ const Login = () => {
               <FaLock className={`${iconColor}`} />
               <input
                 id="passwordInput"
-                type="password"
+                type={showPassword ? "text" : "password"} // Dynamic type
                 placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 className={`focus:outline-none ${placeholderColor} ${inputTextColor} bg-transparent w-full text-base`}
               />
+              <button
+                type="button"
+                onClick={togglePasswordVisibility}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="p-1 -mr-2 text-xl hover:opacity-75 transition-opacity"
+              >
+                {showPassword ? (
+                  <FaEyeSlash className={`${iconColor}`} />
+                ) : (
+                  <FaEye className={`${iconColor}`} />
+                )}
+              </button>
             </div>
           </div>
 

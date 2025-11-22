@@ -127,6 +127,9 @@ const Interface = () => {
                   ? "text-black"
                   : "shadow-xl hover:shadow-2xl"
               }`}
+              onClick={() => {
+                navigate("/registration");
+              }}
             >
               Get Started For Free
             </button>
